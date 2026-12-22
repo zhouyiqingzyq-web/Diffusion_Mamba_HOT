@@ -1,0 +1,1 @@
+{"epoch": 1, "loss": 6.295570691426595, "samples": 6, "frames": 18, "optimizer_updates": 1, "visible_fraction": 1.0, "seconds": 0.1932892989998436, "debug_max_batches": 0, "group_mass": [0.2660469710826874, 0.12790356576442719, 0.37854695320129395, 0.2275025099515915], "group_entropy": 0.9516973561710782}

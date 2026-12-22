@@ -1,0 +1,222 @@
+{
+  "synthetic_only": true,
+  "backend": "reference",
+  "results": [
+    {
+      "variant": "KT3",
+      "physical_bands": 15,
+      "condition_shape": [
+        1,
+        256,
+        128
+      ],
+      "response_shape": [
+        1,
+        256,
+        5
+      ],
+      "state_shapes": [
+        [
+          1,
+          4,
+          128,
+          2
+        ],
+        [
+          1,
+          4,
+          128,
+          8
+        ],
+        [
+          1,
+          4,
+          128
+        ]
+      ],
+      "params_reference": 2921291,
+      "finite": true,
+      "nfe": 1
+    },
+    {
+      "variant": "KT3",
+      "physical_bands": 16,
+      "condition_shape": [
+        1,
+        256,
+        128
+      ],
+      "response_shape": [
+        1,
+        256,
+        5
+      ],
+      "state_shapes": [
+        [
+          1,
+          4,
+          128,
+          2
+        ],
+        [
+          1,
+          4,
+          128,
+          8
+        ],
+        [
+          1,
+          4,
+          128
+        ]
+      ],
+      "params_reference": 2921291,
+      "finite": true,
+      "nfe": 1
+    },
+    {
+      "variant": "KT3",
+      "physical_bands": 25,
+      "condition_shape": [
+        1,
+        256,
+        128
+      ],
+      "response_shape": [
+        1,
+        256,
+        5
+      ],
+      "state_shapes": [
+        [
+          1,
+          4,
+          128,
+          2
+        ],
+        [
+          1,
+          4,
+          128,
+          8
+        ],
+        [
+          1,
+          4,
+          128
+        ]
+      ],
+      "params_reference": 2921291,
+      "finite": true,
+      "nfe": 1
+    },
+    {
+      "variant": "KP3",
+      "physical_bands": 15,
+      "condition_shape": [
+        1,
+        256,
+        128
+      ],
+      "response_shape": [
+        1,
+        256,
+        5
+      ],
+      "state_shapes": [
+        [
+          1,
+          4,
+          128,
+          2
+        ],
+        [
+          1,
+          4,
+          128,
+          8
+        ],
+        [
+          1,
+          4,
+          128
+        ]
+      ],
+      "params_reference": 3188555,
+      "finite": true,
+      "nfe": 1
+    },
+    {
+      "variant": "KP3",
+      "physical_bands": 16,
+      "condition_shape": [
+        1,
+        256,
+        128
+      ],
+      "response_shape": [
+        1,
+        256,
+        5
+      ],
+      "state_shapes": [
+        [
+          1,
+          4,
+          128,
+          2
+        ],
+        [
+          1,
+          4,
+          128,
+          8
+        ],
+        [
+          1,
+          4,
+          128
+        ]
+      ],
+      "params_reference": 3188555,
+      "finite": true,
+      "nfe": 1
+    },
+    {
+      "variant": "KP3",
+      "physical_bands": 25,
+      "condition_shape": [
+        1,
+        256,
+        128
+      ],
+      "response_shape": [
+        1,
+        256,
+        5
+      ],
+      "state_shapes": [
+        [
+          1,
+          4,
+          128,
+          2
+        ],
+        [
+          1,
+          4,
+          128,
+          8
+        ],
+        [
+          1,
+          4,
+          128
+        ]
+      ],
+      "params_reference": 3188555,
+      "finite": true,
+      "nfe": 1
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Formal HOT2023 protocol. Model and optimization settings inherit KP3 defaults.
+train:
+  train_split: train
+eval:
+  split: validation

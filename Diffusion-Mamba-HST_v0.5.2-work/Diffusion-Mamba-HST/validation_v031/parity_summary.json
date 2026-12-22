@@ -1,0 +1,16 @@
+{
+  "variants": 84,
+  "matched": 84,
+  "different": {},
+  "fields": [
+    "config",
+    "input",
+    "weights",
+    "loss",
+    "gradients",
+    "prediction",
+    "state",
+    "calls"
+  ],
+  "method": "exact tensor byte SHA256 and scalar/config equality, fixed seeds, separate processes"
+}

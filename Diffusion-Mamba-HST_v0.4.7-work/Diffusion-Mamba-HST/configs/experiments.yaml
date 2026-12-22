@@ -1,0 +1,15 @@
+# A0-A3 same dense representation, common encoder, conditioning and decoder dimensions.
+A0: {mixer: transformer, mode: direct, object: response}
+A1: {mixer: mamba, mode: direct, object: response}
+A2: {mixer: transformer, mode: diffusion, object: response}
+A3: {mixer: mamba, mode: diffusion, object: response}
+# B0/B2 reuse A1/A3. Every novel output representation has a matched direct control.
+B1d: {mixer: mamba, mode: direct, object: box}
+B1: {mixer: mamba, mode: diffusion, object: box}
+B3d: {mixer: mamba, mode: direct, object: latent}
+B3: {mixer: mamba, mode: diffusion, object: latent}
+B4d: {mixer: mamba, mode: direct, object: residual}
+B4: {mixer: mamba, mode: diffusion, object: residual}
+B5d: {mixer: mamba, mode: direct, object: trajectory}
+B5: {mixer: mamba, mode: diffusion, object: trajectory}
+B6: {mixer: mamba, mode: prior, object: response}

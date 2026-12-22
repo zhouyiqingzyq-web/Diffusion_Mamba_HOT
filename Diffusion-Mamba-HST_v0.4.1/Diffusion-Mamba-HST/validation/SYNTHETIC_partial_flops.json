@@ -1,0 +1,26 @@
+{
+  "synthetic_inputs": true,
+  "synthetic_train": true,
+  "variant": "A3",
+  "params_total": 9318,
+  "params_trainable": 9318,
+  "decoder_calls": 2,
+  "diffusion_nfe": 2,
+  "mean_ms": 6.780228666684707,
+  "p95_ms": 8.722787699957735,
+  "fps": 147.48765110439334,
+  "peak_allocated_mib": null,
+  "partial_profiler_flops": 625861,
+  "flops_warning": "Profiler counts only supported operators; selective scan/custom CUDA and other operations may be missing; not comparable as complete GFLOPs.",
+  "env": {
+    "torch": "2.7.1+cpu",
+    "python": "3.12.16",
+    "device": "cpu",
+    "gpu": null,
+    "cuda": null,
+    "threads": 2,
+    "mamba_ssm": null,
+    "causal_conv1d": null
+  },
+  "debug_max_batches": 0
+}

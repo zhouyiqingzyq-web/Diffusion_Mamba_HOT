@@ -1,0 +1,42 @@
+# All K0-K3 share model and training controls except mixer and mode.
+common:
+  model:
+    decoder_style: layerwise
+    decoder_local: true
+    scan_order: axial
+    group_entropy_weight: 0.1
+  data:
+    contiguous_prob: 0.5
+variants:
+  K0: {base: A0}
+  K1: {base: A1}
+  K2: {base: A2}
+  K3: {base: A3}
+  KT0: {base: A0, model: {temporal_kind: ssm}}
+  KT1: {base: A1, model: {temporal_kind: ssm}}
+  KT2: {base: A2, model: {temporal_kind: ssm}}
+  KT3: {base: A3, model: {temporal_kind: ssm}}
+  K3_legacy_decoder: {base: A3, model: {decoder_style: legacy, decoder_local: false, scan_order: raster}}
+  K3_raster: {base: A3, model: {scan_order: raster}}
+  K3_no_local: {base: A3, model: {decoder_local: false}}
+  K3_no_entropy: {base: A3, model: {group_entropy_weight: 0.0}}
+  K3_no_time: {base: A3, model: {visual_tokens: 0}}
+  K3_spec: {base: A3, model: {enhanced_spectral_ssm: true}}
+  K3_balanced: {base: A3, train: {sampling: domain_balanced}}
+  K3_moe: {base: A3, model: {experts: 4, expert_topk: 2}}
+  K3_prior: {base: A3, model: {rgb_prior: true}}
+  K3_deepprior: {base: A3, model: {rgb_prior: true, prior_taps: [5, 11]}}
+  K3_sc: {base: A3, model: {self_condition: true}}
+  K0_refine: {base: A0, model: {mode: refine}}
+  K1_refine: {base: A1, model: {mode: refine}}
+  KB1d: {base: B1d}
+  KB1: {base: B1}
+  KB3d: {base: B3d}
+  KB3: {base: B3}
+  KB4d: {base: B4d}
+  KB4: {base: B4}
+  KB5d: {base: B5d}
+  KB5: {base: B5}
+  KB6: {base: B6}
+  KBPd: {base: A1, model: {object: points}}
+  KBP: {base: A3, model: {object: points}}

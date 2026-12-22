@@ -1,0 +1,37 @@
+{
+  "comparison": "v0.3.1 archive vs v0.4.0, CPU reference smoke, fixed initialization/inputs/RNG; state dict, loss, gradients, condition, predicted box, calls and cache",
+  "results": [
+    {
+      "variant": "K0",
+      "exact": true
+    },
+    {
+      "variant": "K3",
+      "exact": true
+    },
+    {
+      "variant": "KT3",
+      "exact": true
+    },
+    {
+      "variant": "K3_spec",
+      "exact": true
+    },
+    {
+      "variant": "K3_moe",
+      "exact": true
+    },
+    {
+      "variant": "K3_sc",
+      "exact": true
+    },
+    {
+      "variant": "KB1",
+      "exact": true
+    },
+    {
+      "variant": "A3",
+      "exact": true
+    }
+  ]
+}

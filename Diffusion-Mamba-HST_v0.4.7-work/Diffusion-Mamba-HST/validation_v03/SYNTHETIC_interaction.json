@@ -1,0 +1,72 @@
+[
+  {
+    "family": "K",
+    "nfe": 1,
+    "paired_seeds": [
+      0
+    ],
+    "synthetic": true,
+    "AUC_interaction": 0.009523809523809525,
+    "bootstrap_95_CI": [
+      0.0,
+      0.01904761904761905
+    ],
+    "warning": "With <3 seeds, CI is exploratory; resamples seeds and sequence IDs."
+  },
+  {
+    "family": "K",
+    "nfe": 2,
+    "paired_seeds": [
+      0
+    ],
+    "synthetic": true,
+    "AUC_interaction": 0.009523809523809525,
+    "bootstrap_95_CI": [
+      0.0,
+      0.01904761904761905
+    ],
+    "warning": "With <3 seeds, CI is exploratory; resamples seeds and sequence IDs."
+  },
+  {
+    "family": "K",
+    "nfe": 4,
+    "paired_seeds": [
+      0
+    ],
+    "synthetic": true,
+    "AUC_interaction": -0.00952380952380951,
+    "bootstrap_95_CI": [
+      -0.019047619047619035,
+      1.3877787807814457e-17
+    ],
+    "warning": "With <3 seeds, CI is exploratory; resamples seeds and sequence IDs."
+  },
+  {
+    "family": "KT",
+    "nfe": 1,
+    "paired_seeds": [
+      0
+    ],
+    "synthetic": true,
+    "AUC_interaction": -0.004761904761904762,
+    "bootstrap_95_CI": [
+      -0.009523809523809525,
+      0.0
+    ],
+    "warning": "With <3 seeds, CI is exploratory; resamples seeds and sequence IDs."
+  },
+  {
+    "family": "KT",
+    "nfe": 2,
+    "paired_seeds": [
+      0
+    ],
+    "synthetic": true,
+    "AUC_interaction": 0.014285714285714284,
+    "bootstrap_95_CI": [
+      0.0,
+      0.028571428571428567
+    ],
+    "warning": "With <3 seeds, CI is exploratory; resamples seeds and sequence IDs."
+  }
+]

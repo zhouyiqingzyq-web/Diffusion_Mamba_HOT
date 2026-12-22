@@ -1,0 +1,24 @@
+# TEMPLATE ONLY: inspect actual sensor folders, GT names, pixel units, bit depth,
+# reconstructed layout and wavelengths before filling these entries.
+root: /path/to/actual/HOT2023
+protocol: training_validation
+split_roots:
+  train: [training]
+  validation: [validation]
+sets:
+  - split: train
+    domain: VIS16
+    sequence_glob: training/VIS16/*
+    frames_glob: frames/*.npy
+    gt: groundtruth_rect.txt
+    layout: HWC
+    value_scale: 1.0
+  - split: validation
+    domain: VIS16
+    sequence_glob: validation/VIS16/*
+    frames_glob: frames/*.npy
+    gt: groundtruth_rect.txt
+    layout: HWC
+    value_scale: 1.0
+# Add ALL actual sensor domains for both roots. GT coverage checks known GT
+# filenames; independently inspect full filesystem for other annotation names.

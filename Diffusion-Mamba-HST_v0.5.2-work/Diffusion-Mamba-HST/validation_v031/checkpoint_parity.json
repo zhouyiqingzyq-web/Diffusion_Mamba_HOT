@@ -1,0 +1,9 @@
+{
+  "baseline_v030_checkpoint_predictions_byte_equal": true,
+  "prediction_files": 2,
+  "resume_model_equal": true,
+  "resume_optimizer_equal": true,
+  "resume_config_equal": true,
+  "epoch": 2,
+  "profile_completed": true
+}

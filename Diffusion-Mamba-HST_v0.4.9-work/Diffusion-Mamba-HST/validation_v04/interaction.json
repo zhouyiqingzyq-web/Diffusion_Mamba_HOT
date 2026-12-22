@@ -1,0 +1,16 @@
+[
+  {
+    "family": "KP",
+    "nfe": 2,
+    "paired_seeds": [
+      0
+    ],
+    "synthetic": true,
+    "AUC_interaction": 0.004761904761904762,
+    "bootstrap_95_CI": [
+      -0.009523809523809525,
+      0.01904761904761905
+    ],
+    "warning": "With <3 seeds, CI is exploratory; resamples seeds and sequence IDs."
+  }
+]

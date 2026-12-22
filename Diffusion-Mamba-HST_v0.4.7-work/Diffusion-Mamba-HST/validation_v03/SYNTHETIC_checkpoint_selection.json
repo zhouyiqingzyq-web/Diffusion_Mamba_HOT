@@ -1,0 +1,21 @@
+{
+  "rule": "highest DEV AUC; earliest epoch wins ties",
+  "requested_nfe": 2,
+  "candidates": [
+    {
+      "epoch": 1,
+      "checkpoint": "/tmp/dmhst03/runs/K3/seed_0/epoch_001.pt",
+      "AUC": 0.047619047619047616,
+      "DP20": 0.2,
+      "synthetic": true
+    }
+  ],
+  "selected": {
+    "epoch": 1,
+    "checkpoint": "/tmp/dmhst03/runs/K3/seed_0/epoch_001.pt",
+    "AUC": 0.047619047619047616,
+    "DP20": 0.2,
+    "synthetic": true
+  },
+  "no_test_access": true
+}

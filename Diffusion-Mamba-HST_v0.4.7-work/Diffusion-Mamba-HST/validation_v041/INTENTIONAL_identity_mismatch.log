@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/9a7d3ccaf24a/Diffusion-Mamba-HST/scripts/watch_epochs.py", line 107, in <module>
+    monitor(a)
+  File "/workspace/scratch/9a7d3ccaf24a/Diffusion-Mamba-HST/scripts/watch_epochs.py", line 72, in monitor
+    if read_json(dest/".complete.json")!=ident:raise ValueError(f"existing evaluation identity mismatch: {dest}")
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: existing evaluation identity mismatch: /tmp/dmhst041_run/evaluation/epoch_001
+INTENTIONAL_MISMATCH_EXIT=1

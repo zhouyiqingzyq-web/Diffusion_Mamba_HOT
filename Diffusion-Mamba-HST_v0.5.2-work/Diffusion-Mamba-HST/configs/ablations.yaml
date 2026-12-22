@@ -1,0 +1,21 @@
+# All derived from A3 or a chosen custom configuration, one variable at a time.
+C_add: {condition_mode: add}
+C_concat: {condition_mode: concat}
+C_film: {condition_mode: film}
+C_cross: {condition_mode: cross}
+C_token: {condition_mode: token}
+S_raster: {scan_order: raster}
+S_zigzag: {scan_order: zigzag}
+S_forward: {bidirectional: false}
+D0: {spatial_mixer: false, spectral_ssm: false, temporal_ssm: false}
+D1: {spatial_mixer: true, spectral_ssm: false, temporal_ssm: false}
+D2: {spatial_mixer: false, spectral_ssm: true, temporal_ssm: false}
+D3: {spatial_mixer: false, spectral_ssm: false, temporal_ssm: true}
+D4: {spatial_mixer: true, spectral_ssm: true, temporal_ssm: false}
+D5: {spatial_mixer: true, spectral_ssm: false, temporal_ssm: true}
+D6: {spatial_mixer: false, spectral_ssm: true, temporal_ssm: true}
+D7: {spatial_mixer: true, spectral_ssm: true, temporal_ssm: true}
+E_x0: {framework: ddim, prediction: x0}
+E_eps: {framework: ddim, prediction: eps}
+E_v: {framework: ddim, prediction: v}
+E_flow: {framework: flow, prediction: v}

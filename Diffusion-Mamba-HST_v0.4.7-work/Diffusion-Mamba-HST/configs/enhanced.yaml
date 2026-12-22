@@ -1,0 +1,36 @@
+# Independent H-series. Same settings across H0-H3; legacy A-series is retained.
+common:
+  model:
+    encoder: enhanced
+    localization: offset
+    multiscale_stem: true
+    group_fusion: true
+    spectral_groups: 4
+    sensor_adapter: true
+    cross_depth: 2
+    visual_tokens: 4
+    experts: 0
+    rgb_prior: false
+  data:
+    clip_len: 3
+    clip_span: 12
+    band_dropout: 0.1
+    spectral_gain: 0.1
+    flip_prob: 0.5
+  train:
+    batch_size: 4
+    grad_accum: 4
+variants:
+  H0: {}
+  H1: {}
+  H2: {}
+  H3: {}
+  H3_no_group: {group_fusion: false}
+  H3_no_sensor: {sensor_adapter: false}
+  H3_no_time: {visual_tokens: 0}
+  H3_no_multiscale: {multiscale_stem: false}
+  H3_shallow: {cross_depth: 1}
+  H3_field: {localization: field}
+  H3_moe: {experts: 4, expert_topk: 2}
+  H3_prior: {rgb_prior: true}
+  H3_legacy: {encoder: legacy, localization: field, visual_tokens: 0, group_fusion: false, sensor_adapter: false, multiscale_stem: false, cross_depth: 1}

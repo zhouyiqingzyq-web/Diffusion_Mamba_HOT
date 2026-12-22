@@ -1,0 +1,24 @@
+test_all_invalid_negative (test_core.Core.test_all_invalid_negative) ... ok
+test_all_variants (test_core.Core.test_all_variants) ... ok
+test_audit (test_core.Core.test_audit) ... ok
+test_band_padding (test_core.Core.test_band_padding) ... ok
+test_cross_split_group_collision (test_core.Core.test_cross_split_group_collision) ... ok
+test_diffusion (test_core.Core.test_diffusion) ... ok
+test_geometry_roundtrip (test_core.Core.test_geometry_roundtrip) ... ok
+test_masked_band_invariance (test_core.Core.test_masked_band_invariance) ... ok
+test_masked_scan (test_core.Core.test_masked_scan) ... ok
+test_metric (test_core.Core.test_metric) ... ok
+test_no_future_annotation (test_core.Core.test_no_future_annotation) ... ok
+test_raw_mosaic_order (test_core.Core.test_raw_mosaic_order) ... ok
+test_clip_indices_shared_template (test_enhanced.Enhanced.test_clip_indices_shared_template) ... ok
+test_mixed_sensor_mask_and_experts (test_enhanced.Enhanced.test_mixed_sensor_mask_and_experts) ... ok
+test_negative_loss_and_offset_roundtrip (test_enhanced.Enhanced.test_negative_loss_and_offset_roundtrip) ... ok
+test_no_future_annotation (test_enhanced.Enhanced.test_no_future_annotation) ... ok
+test_prior_strict_local_load (test_enhanced.Enhanced.test_prior_strict_local_load) ... ok
+test_temporal_state_bptt_and_nfe (test_enhanced.Enhanced.test_temporal_state_bptt_and_nfe) ... ok
+test_variants (test_enhanced.Enhanced.test_variants) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 4.713s
+
+OK

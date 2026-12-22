@@ -1,0 +1,122 @@
+[
+  {
+    "variant": "A3",
+    "nfe": 2,
+    "decoder_calls": 2.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  },
+  {
+    "variant": "A3",
+    "nfe": 1,
+    "decoder_calls": 1.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  },
+  {
+    "variant": "A2",
+    "nfe": 2,
+    "decoder_calls": 2.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  },
+  {
+    "variant": "A2",
+    "nfe": 1,
+    "decoder_calls": 1.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  },
+  {
+    "variant": "A1",
+    "nfe": 0,
+    "decoder_calls": 1.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  },
+  {
+    "variant": "A0",
+    "nfe": 0,
+    "decoder_calls": 1.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  },
+  {
+    "variant": "B6",
+    "nfe": 0,
+    "decoder_calls": 1.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  },
+  {
+    "variant": "B5",
+    "nfe": 1,
+    "decoder_calls": 1.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  },
+  {
+    "variant": "B5d",
+    "nfe": 0,
+    "decoder_calls": 1.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  },
+  {
+    "variant": "B4",
+    "nfe": 1,
+    "decoder_calls": 1.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  },
+  {
+    "variant": "B4d",
+    "nfe": 0,
+    "decoder_calls": 1.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  },
+  {
+    "variant": "B3",
+    "nfe": 1,
+    "decoder_calls": 1.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  },
+  {
+    "variant": "B3d",
+    "nfe": 0,
+    "decoder_calls": 1.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  },
+  {
+    "variant": "B1",
+    "nfe": 1,
+    "decoder_calls": 1.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  },
+  {
+    "variant": "B1d",
+    "nfe": 0,
+    "decoder_calls": 1.0,
+    "scored_sequences": 2,
+    "scored_frames": 10,
+    "synthetic": true
+  }
+]

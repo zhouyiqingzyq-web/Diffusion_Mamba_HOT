@@ -1,0 +1,35 @@
+{
+  "train": {
+    "sequences": 2,
+    "frames": 12,
+    "domains": {
+      "toy_5": 1,
+      "toy_7": 1
+    },
+    "gt_filenames": [
+      "gt.txt"
+    ],
+    "roots": [
+      "/tmp/dmhst041_toy/training"
+    ],
+    "eligible_examples": 6,
+    "eligible_by_sequence": {
+      "training/train_0": 3,
+      "training/train_1": 3
+    }
+  },
+  "validation": {
+    "sequences": 2,
+    "frames": 12,
+    "domains": {
+      "toy_5": 1,
+      "toy_7": 1
+    },
+    "gt_filenames": [
+      "gt.txt"
+    ],
+    "roots": [
+      "/tmp/dmhst041_toy/validation"
+    ]
+  }
+}

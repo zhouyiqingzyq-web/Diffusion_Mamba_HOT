@@ -1,0 +1,132 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m tracking.train --manifest /tmp/dmhst_v04.dGLfIu/toy/manifest.json --variant KP0 --out /tmp/dmhst_v04.dGLfIu/runs/KP0/seed_0 --seed 0 --device cpu --backend reference --config configs/smoke.yaml
+{"epoch": 1, "loss": 6.295570691426595, "samples": 6, "frames": 18, "optimizer_updates": 1, "visible_fraction": 1.0, "seconds": 0.22847571299985248, "debug_max_batches": 0, "group_mass": [0.2660469710826874, 0.12790356576442719, 0.37854695320129395, 0.2275025099515915], "group_entropy": 0.9516973561710782}
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m tracking.test --manifest /tmp/dmhst_v04.dGLfIu/toy/manifest.json --checkpoint /tmp/dmhst_v04.dGLfIu/runs/KP0/seed_0/last.pt --out /tmp/dmhst_v04.dGLfIu/runs/KP0/seed_0/dev_nfe_1 --split dev --nfe 1 --seed 0 --device cpu
+{
+  "metrics": {
+    "AUC": 0.0,
+    "AUC_frame_weighted": 0.0,
+    "DP20": 0.0,
+    "DP20_frame_weighted": 0.0,
+    "mean_iou": 0.0,
+    "mean_iou_frame_weighted": 0.0,
+    "sequences": 2,
+    "frames": 10
+  },
+  "timing": {
+    "end_to_end": {
+      "mean_ms": 5.959248900080638,
+      "p95_ms": 10.024090900037663,
+      "fps": 167.80638244300692
+    },
+    "model_only": {
+      "mean_ms": 5.4607721999900605,
+      "p95_ms": 9.539556350068779,
+      "fps": 183.12428414461607
+    },
+    "cuda_peak_allocated_mib": null,
+    "decoder_calls_per_tracked_frame": 1.0,
+    "diffusion_nfe": 0,
+    "refinement_nfe": 0
+  }
+}
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m tracking.profile --checkpoint /tmp/dmhst_v04.dGLfIu/runs/KP0/seed_0/last.pt --out /tmp/dmhst_v04.dGLfIu/runs/KP0/seed_0/profile_nfe_1.json --nfe 1 --device cpu --breakdown
+{'template_cache_bytes': 2048, 'template_initialization_excluded': True, 'visual_cache_bytes': 2816, 'physical_bands': 8, 'padded_bands': 8, 'timing_breakdown': {'context_calls': 30, 'denoise_calls': 30, 'context_ms_per_frame': 4.263654133349822, 'denoise_ms_per_frame': 0.5580733333241975, 'denoise_ms_per_call': 0.5580733333241975, 'warning': 'separate synchronized diagnostic timings; excluded from primary latency'}, 'synthetic_inputs': True, 'synthetic_train': True, 'variant': 'KP0', 'params_total': 25507, 'params_trainable': 25507, 'decoder_calls': 1, 'diffusion_nfe': 0, 'refinement_nfe': 0, 'mean_ms': 4.778041300020656, 'p95_ms': 6.013270950177228, 'fps': 209.2907819770576, 'peak_allocated_mib': None, 'partial_profiler_flops': None, 'flops_warning': 'Profiler counts only supported operators; selective scan/custom CUDA and other operations may be missing; not comparable as complete GFLOPs.', 'env': {'torch': '2.7.1+cpu', 'python': '3.12.16', 'device': 'cpu', 'gpu': None, 'cuda': None, 'threads': 2, 'mamba_ssm': None, 'causal_conv1d': None}, 'debug_max_batches': 0}
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m tracking.train --manifest /tmp/dmhst_v04.dGLfIu/toy/manifest.json --variant KP1 --out /tmp/dmhst_v04.dGLfIu/runs/KP1/seed_0 --seed 0 --device cpu --backend reference --config configs/smoke.yaml
+{"epoch": 1, "loss": 3.8641481399536133, "samples": 6, "frames": 18, "optimizer_updates": 1, "visible_fraction": 1.0, "seconds": 0.33122141100011504, "debug_max_batches": 0, "group_mass": [0.2660469710826874, 0.12790356576442719, 0.37854695320129395, 0.2275025099515915], "group_entropy": 0.9516973561710782}
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m tracking.test --manifest /tmp/dmhst_v04.dGLfIu/toy/manifest.json --checkpoint /tmp/dmhst_v04.dGLfIu/runs/KP1/seed_0/last.pt --out /tmp/dmhst_v04.dGLfIu/runs/KP1/seed_0/dev_nfe_1 --split dev --nfe 1 --seed 0 --device cpu
+{
+  "metrics": {
+    "AUC": 0.01904761904761905,
+    "AUC_frame_weighted": 0.01904761904761905,
+    "DP20": 0.2,
+    "DP20_frame_weighted": 0.2,
+    "mean_iou": 0.013611502449925064,
+    "mean_iou_frame_weighted": 0.013611502449925064,
+    "sequences": 2,
+    "frames": 10
+  },
+  "timing": {
+    "end_to_end": {
+      "mean_ms": 7.036460800009081,
+      "p95_ms": 7.650646349929957,
+      "fps": 142.11690058711184
+    },
+    "model_only": {
+      "mean_ms": 6.56074879998414,
+      "p95_ms": 7.185233949951453,
+      "fps": 152.42162601964236
+    },
+    "cuda_peak_allocated_mib": null,
+    "decoder_calls_per_tracked_frame": 1.0,
+    "diffusion_nfe": 0,
+    "refinement_nfe": 0
+  }
+}
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m tracking.profile --checkpoint /tmp/dmhst_v04.dGLfIu/runs/KP1/seed_0/last.pt --out /tmp/dmhst_v04.dGLfIu/runs/KP1/seed_0/profile_nfe_1.json --nfe 1 --device cpu --breakdown
+{'template_cache_bytes': 2048, 'template_initialization_excluded': True, 'visual_cache_bytes': 2816, 'physical_bands': 8, 'padded_bands': 8, 'timing_breakdown': {'context_calls': 30, 'denoise_calls': 30, 'context_ms_per_frame': 4.11267993332937, 'denoise_ms_per_frame': 2.2213887666415153, 'denoise_ms_per_call': 2.2213887666415153, 'warning': 'separate synchronized diagnostic timings; excluded from primary latency'}, 'synthetic_inputs': True, 'synthetic_train': True, 'variant': 'KP1', 'params_total': 27011, 'params_trainable': 27011, 'decoder_calls': 1, 'diffusion_nfe': 0, 'refinement_nfe': 0, 'mean_ms': 6.836033033346212, 'p95_ms': 8.427910299951689, 'fps': 146.28366994746716, 'peak_allocated_mib': None, 'partial_profiler_flops': None, 'flops_warning': 'Profiler counts only supported operators; selective scan/custom CUDA and other operations may be missing; not comparable as complete GFLOPs.', 'env': {'torch': '2.7.1+cpu', 'python': '3.12.16', 'device': 'cpu', 'gpu': None, 'cuda': None, 'threads': 2, 'mamba_ssm': None, 'causal_conv1d': None}, 'debug_max_batches': 0}
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m tracking.train --manifest /tmp/dmhst_v04.dGLfIu/toy/manifest.json --variant KP2 --out /tmp/dmhst_v04.dGLfIu/runs/KP2/seed_0 --seed 0 --device cpu --backend reference --config configs/smoke.yaml
+{"epoch": 1, "loss": 7.138183116912842, "samples": 6, "frames": 18, "optimizer_updates": 1, "visible_fraction": 1.0, "seconds": 0.2599669860001086, "debug_max_batches": 0, "group_mass": [0.2660469710826874, 0.12790356576442719, 0.37854695320129395, 0.2275025099515915], "group_entropy": 0.9516973561710782, "diff_loss": 1.310407665040758, "localization_loss": 5.826742966969808, "diff_heat": 0.7395802471372817, "diff_geometry": 0.5337180958853828, "diff_background": 0.3710935976770189, "diff_timestep": 10.38888888888889}
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m tracking.test --manifest /tmp/dmhst_v04.dGLfIu/toy/manifest.json --checkpoint /tmp/dmhst_v04.dGLfIu/runs/KP2/seed_0/last.pt --out /tmp/dmhst_v04.dGLfIu/runs/KP2/seed_0/dev_nfe_2 --split dev --nfe 2 --seed 0 --device cpu
+{
+  "metrics": {
+    "AUC": 0.0,
+    "AUC_frame_weighted": 0.0,
+    "DP20": 0.0,
+    "DP20_frame_weighted": 0.0,
+    "mean_iou": 0.0,
+    "mean_iou_frame_weighted": 0.0,
+    "sequences": 2,
+    "frames": 10
+  },
+  "timing": {
+    "end_to_end": {
+      "mean_ms": 5.480456099985531,
+      "p95_ms": 5.805103899990627,
+      "fps": 182.46656514640088
+    },
+    "model_only": {
+      "mean_ms": 4.989996600033919,
+      "p95_ms": 5.309786149973661,
+      "fps": 200.4009381475736
+    },
+    "cuda_peak_allocated_mib": null,
+    "decoder_calls_per_tracked_frame": 2.0,
+    "diffusion_nfe": 2,
+    "refinement_nfe": 0
+  }
+}
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m tracking.profile --checkpoint /tmp/dmhst_v04.dGLfIu/runs/KP2/seed_0/last.pt --out /tmp/dmhst_v04.dGLfIu/runs/KP2/seed_0/profile_nfe_2.json --nfe 2 --device cpu --breakdown
+{'template_cache_bytes': 2048, 'template_initialization_excluded': True, 'visual_cache_bytes': 2816, 'physical_bands': 8, 'padded_bands': 8, 'timing_breakdown': {'context_calls': 30, 'denoise_calls': 60, 'context_ms_per_frame': 4.506437233339966, 'denoise_ms_per_frame': 1.1181901333353987, 'denoise_ms_per_call': 0.5590950666676994, 'warning': 'separate synchronized diagnostic timings; excluded from primary latency'}, 'synthetic_inputs': True, 'synthetic_train': True, 'variant': 'KP2', 'params_total': 25507, 'params_trainable': 25507, 'decoder_calls': 2, 'diffusion_nfe': 2, 'refinement_nfe': 0, 'mean_ms': 5.1548580666652315, 'p95_ms': 5.782777799993255, 'fps': 193.99176215280698, 'peak_allocated_mib': None, 'partial_profiler_flops': None, 'flops_warning': 'Profiler counts only supported operators; selective scan/custom CUDA and other operations may be missing; not comparable as complete GFLOPs.', 'env': {'torch': '2.7.1+cpu', 'python': '3.12.16', 'device': 'cpu', 'gpu': None, 'cuda': None, 'threads': 2, 'mamba_ssm': None, 'causal_conv1d': None}, 'debug_max_batches': 0}
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m tracking.train --manifest /tmp/dmhst_v04.dGLfIu/toy/manifest.json --variant KP3 --out /tmp/dmhst_v04.dGLfIu/runs/KP3/seed_0 --seed 0 --device cpu --backend reference --config configs/smoke.yaml
+{"epoch": 1, "loss": 5.450177351633708, "samples": 6, "frames": 18, "optimizer_updates": 1, "visible_fraction": 1.0, "seconds": 0.34950904299989816, "debug_max_batches": 0, "group_mass": [0.2660469710826874, 0.12790356576442719, 0.37854695320129395, 0.2275025099515915], "group_entropy": 0.9516973561710782, "diff_loss": 1.613753941324022, "localization_loss": 3.8353908591800265, "diff_heat": 1.0442533493041992, "diff_geometry": 0.5551857153574625, "diff_background": 0.1431488502356741, "diff_timestep": 10.38888888888889}
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m tracking.test --manifest /tmp/dmhst_v04.dGLfIu/toy/manifest.json --checkpoint /tmp/dmhst_v04.dGLfIu/runs/KP3/seed_0/last.pt --out /tmp/dmhst_v04.dGLfIu/runs/KP3/seed_0/dev_nfe_2 --split dev --nfe 2 --seed 0 --device cpu
+{
+  "metrics": {
+    "AUC": 0.02380952380952381,
+    "AUC_frame_weighted": 0.02380952380952381,
+    "DP20": 0.2,
+    "DP20_frame_weighted": 0.2,
+    "mean_iou": 0.02037330820006141,
+    "mean_iou_frame_weighted": 0.02037330820006141,
+    "sequences": 2,
+    "frames": 10
+  },
+  "timing": {
+    "end_to_end": {
+      "mean_ms": 9.721503200012194,
+      "p95_ms": 11.077444950001336,
+      "fps": 102.8647503812729
+    },
+    "model_only": {
+      "mean_ms": 9.183023300056448,
+      "p95_ms": 10.561775850112552,
+      "fps": 108.896598355996
+    },
+    "cuda_peak_allocated_mib": null,
+    "decoder_calls_per_tracked_frame": 2.0,
+    "diffusion_nfe": 2,
+    "refinement_nfe": 0
+  }
+}
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m tracking.profile --checkpoint /tmp/dmhst_v04.dGLfIu/runs/KP3/seed_0/last.pt --out /tmp/dmhst_v04.dGLfIu/runs/KP3/seed_0/profile_nfe_2.json --nfe 2 --device cpu --breakdown
+{'template_cache_bytes': 2048, 'template_initialization_excluded': True, 'visual_cache_bytes': 2816, 'physical_bands': 8, 'padded_bands': 8, 'timing_breakdown': {'context_calls': 30, 'denoise_calls': 60, 'context_ms_per_frame': 3.976537866651597, 'denoise_ms_per_frame': 4.46255833332998, 'denoise_ms_per_call': 2.23127916666499, 'warning': 'separate synchronized diagnostic timings; excluded from primary latency'}, 'synthetic_inputs': True, 'synthetic_train': True, 'variant': 'KP3', 'params_total': 27011, 'params_trainable': 27011, 'decoder_calls': 2, 'diffusion_nfe': 2, 'refinement_nfe': 0, 'mean_ms': 9.49814763332597, 'p95_ms': 10.259669000049598, 'fps': 105.28368673606619, 'peak_allocated_mib': None, 'partial_profiler_flops': None, 'flops_warning': 'Profiler counts only supported operators; selective scan/custom CUDA and other operations may be missing; not comparable as complete GFLOPs.', 'env': {'torch': '2.7.1+cpu', 'python': '3.12.16', 'device': 'cpu', 'gpu': None, 'cuda': None, 'threads': 2, 'mamba_ssm': None, 'causal_conv1d': None}, 'debug_max_batches': 0}

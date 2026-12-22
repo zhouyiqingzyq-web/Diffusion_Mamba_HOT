@@ -1,0 +1,8 @@
+{
+  "manifest_sha256": "a619241455b645d5d4287d83cceecb83220a242408bb0daf4ce7112002ff1e93",
+  "target_epochs": 1,
+  "synthetic": true,
+  "state": "succeeded",
+  "train_returncode": 0,
+  "watch_returncode": 0
+}

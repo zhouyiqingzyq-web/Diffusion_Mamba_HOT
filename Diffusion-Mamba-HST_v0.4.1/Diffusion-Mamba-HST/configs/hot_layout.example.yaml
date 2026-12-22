@@ -1,0 +1,32 @@
+# EXAMPLE ONLY: change filenames, splits and sensor metadata to match actual HOT data.
+# Use official reconstructed cubes, or verified mosaic layout with band_order.
+root: /path/to/HOT_reconstructed
+sets:
+  - split: train
+    domain: VIS16
+    sequence_glob: train/VIS16/*
+    frames_glob: frames/*.npy
+    gt: groundtruth_rect.txt
+    layout: HWC
+    value_scale: 1.0  # change to sensor's actual scaling; do not assume uint8
+    # wavelengths_nm: [actual sensor wavelengths in cube channel order]
+  - split: dev
+    domain: VIS16
+    sequence_glob: dev/VIS16/*
+    frames_glob: frames/*.npy
+    gt: groundtruth_rect.txt
+    layout: HWC
+    value_scale: 1.0
+  - split: test
+    domain: VIS16
+    sequence_glob: test/VIS16/*
+    frames_glob: frames/*.npy
+    gt: groundtruth_rect.txt
+    layout: HWC
+    value_scale: 1.0
+# Repeat descriptors for RED-NIR15/NIR25 and other sensors; dev must come from train.
+# Example mosaic ONLY after verifying actual sensor offset → band mapping:
+# layout: mosaic
+# mosaic_shape: [4,4]
+# band_order: [[0,0],[0,1],...]  # full list of actual offset pairs; never assume row-major
+# Coordinates in GT must be in reconstructed cube pixel units.

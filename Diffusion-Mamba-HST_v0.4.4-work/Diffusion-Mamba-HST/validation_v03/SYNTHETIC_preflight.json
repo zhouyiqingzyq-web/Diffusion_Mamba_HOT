@@ -1,0 +1,106 @@
+{
+  "diagnostic_only": true,
+  "synthetic_manifest": true,
+  "env": {
+    "torch": "2.7.1+cpu",
+    "python": "3.12.16",
+    "device": "cpu",
+    "gpu": null,
+    "cuda": null,
+    "threads": 2,
+    "mamba_ssm": null,
+    "causal_conv1d": null
+  },
+  "rows": [
+    {
+      "variant": "K0",
+      "loss": 5.651340961456299,
+      "grad_norm": 73.24383544921875,
+      "seconds_train_step": 0.0502668020000101,
+      "batch": [
+        2,
+        3,
+        8,
+        32,
+        32
+      ],
+      "params_total": 20563,
+      "params_trainable": 20563,
+      "cuda_peak_training_mib": null,
+      "decoder_calls": 1,
+      "cache_bytes": 512
+    },
+    {
+      "variant": "K1",
+      "loss": 4.088777542114258,
+      "grad_norm": 15.319246292114258,
+      "seconds_train_step": 0.07611726300001465,
+      "batch": [
+        2,
+        3,
+        8,
+        32,
+        32
+      ],
+      "params_total": 22067,
+      "params_trainable": 22067,
+      "cuda_peak_training_mib": null,
+      "decoder_calls": 1,
+      "cache_bytes": 512
+    },
+    {
+      "variant": "K2",
+      "loss": 5.857795238494873,
+      "grad_norm": 68.81017303466797,
+      "seconds_train_step": 0.04069529800000282,
+      "batch": [
+        2,
+        3,
+        8,
+        32,
+        32
+      ],
+      "params_total": 20563,
+      "params_trainable": 20563,
+      "cuda_peak_training_mib": null,
+      "decoder_calls": 2,
+      "cache_bytes": 512
+    },
+    {
+      "variant": "K3",
+      "loss": 4.904041290283203,
+      "grad_norm": 16.90489959716797,
+      "seconds_train_step": 0.06518969299997934,
+      "batch": [
+        2,
+        3,
+        8,
+        32,
+        32
+      ],
+      "params_total": 22067,
+      "params_trainable": 22067,
+      "cuda_peak_training_mib": null,
+      "decoder_calls": 2,
+      "cache_bytes": 512
+    },
+    {
+      "variant": "KT3",
+      "loss": 4.96674919128418,
+      "grad_norm": 23.77625846862793,
+      "seconds_train_step": 0.0689914679999788,
+      "batch": [
+        2,
+        3,
+        8,
+        32,
+        32
+      ],
+      "params_total": 22275,
+      "params_trainable": 22275,
+      "cuda_peak_training_mib": null,
+      "decoder_calls": 2,
+      "cache_bytes": 5632
+    }
+  ]
+}

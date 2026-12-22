@@ -1,0 +1,35 @@
+{
+  "diagnostic_only": true,
+  "synthetic_manifest": true,
+  "env": {
+    "torch": "2.7.1+cpu",
+    "python": "3.12.16",
+    "device": "cpu",
+    "gpu": null,
+    "cuda": null,
+    "threads": 2,
+    "mamba_ssm": null,
+    "causal_conv1d": null
+  },
+  "rows": [
+    {
+      "variant": "KP3",
+      "loss": 6.380735874176025,
+      "grad_norm": 23.17028045654297,
+      "seconds_train_step": 0.10226207599998816,
+      "batch": [
+        2,
+        3,
+        8,
+        32,
+        32
+      ],
+      "params_total": 27011,
+      "params_trainable": 27011,
+      "cuda_peak_training_mib": null,
+      "decoder_calls": 2,
+      "template_cache_bytes": 4096,
+      "cache_bytes": 5632
+    }
+  ]
+}

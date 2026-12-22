@@ -1,0 +1,10 @@
+# HOT2023 official two-split protocol. Search crop center jitter is area-scaled
+# uniform full range; size jitter is log-Gaussian standard deviation.
+train:
+  train_split: train
+eval:
+  split: validation
+data:
+  search_crop_mode: gt_jitter
+  search_center_jitter: 1.0
+  search_scale_jitter: 0.1

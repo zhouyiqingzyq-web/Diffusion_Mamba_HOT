@@ -1,0 +1,27 @@
+model:
+  dim: 16
+  heads: 2
+  layers: 1
+  patch: 8
+  ff_mult: 2
+  ssm_backend: reference
+  d_state: 4
+  d_conv: 3
+  expand: 1
+  candidates: 4
+  latent_dim: 4
+  history: 3
+  diff_steps: 20
+data:
+  max_bands: 8
+  template_size: 16
+  search_size: 32
+  history: 3
+train:
+  epochs: 1
+  batch_size: 2
+  workers: 0
+  save_every: 1
+eval:
+  nfe: 2
+  warmup: 1

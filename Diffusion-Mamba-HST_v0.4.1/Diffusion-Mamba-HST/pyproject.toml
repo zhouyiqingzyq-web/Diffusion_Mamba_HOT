@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "dmhst"
+version = "0.4.1"
+description = "Independent hyperspectral tracking controlled experiments"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4", "numpy>=1.24", "PyYAML>=6", "Pillow>=10", "scipy>=1.10", "tifffile>=2023.7"]
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dmhst*", "lib*", "tracking*", "scripts*", "configs"]
+
+[tool.setuptools.package-data]
+configs = ["*.yaml"]

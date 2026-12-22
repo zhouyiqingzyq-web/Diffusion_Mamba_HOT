@@ -1,0 +1,44 @@
+[
+  {
+    "family": "H",
+    "nfe": 1,
+    "paired_seeds": [
+      0
+    ],
+    "synthetic": true,
+    "AUC_interaction": 0.10952380952380952,
+    "bootstrap_95_CI": [
+      0.07619047619047618,
+      0.14285714285714285
+    ],
+    "warning": "With <3 seeds, CI is exploratory; resamples seeds and sequence IDs."
+  },
+  {
+    "family": "H",
+    "nfe": 2,
+    "paired_seeds": [
+      0
+    ],
+    "synthetic": true,
+    "AUC_interaction": 0.12857142857142856,
+    "bootstrap_95_CI": [
+      0.12380952380952381,
+      0.13333333333333333
+    ],
+    "warning": "With <3 seeds, CI is exploratory; resamples seeds and sequence IDs."
+  },
+  {
+    "family": "H",
+    "nfe": 4,
+    "paired_seeds": [
+      0
+    ],
+    "synthetic": true,
+    "AUC_interaction": 0.13333333333333333,
+    "bootstrap_95_CI": [
+      0.12380952380952381,
+      0.14285714285714285
+    ],
+    "warning": "With <3 seeds, CI is exploratory; resamples seeds and sequence IDs."
+  }
+]

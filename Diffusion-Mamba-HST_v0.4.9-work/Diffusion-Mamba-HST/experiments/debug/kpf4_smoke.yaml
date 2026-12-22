@@ -1,0 +1,24 @@
+# KPF4 recipe; synthetic only for debug path.
+variant: KPF4
+model:
+  ssm_backend: reference
+  diff_steps: 20
+  backbone_kind: kpf4_dssab
+  object: residual
+data:
+  max_bands: 8
+  template_size: 16
+  search_size: 32
+  band_dropout: 0.0
+  search_center_jitter: 3.0
+  search_scale_jitter: 0.25
+  sampling_protocol: kpf4_causal_all_anchors
+train:
+  epochs: 2
+  batch_size: 2
+  workers: 0
+  lr: 0.0001
+  vit_lr: 1.0e-05
+eval:
+  nfe: 2
+  warmup: 1
