@@ -1,0 +1,12 @@
+# v0.5.3 engineering-correctness run; numerical hyperparameters match v0.5.2.
+# Source digest and output directory distinguish checkpoints after the fixes.
+variant: KPF4
+data:
+  clip_len: 3
+  sampling_protocol: kpf4_causal_all_anchors
+  max_bands: 25
+train:
+  batch_size: 8
+  grad_accum: 2
+eval:
+  warmup: 0

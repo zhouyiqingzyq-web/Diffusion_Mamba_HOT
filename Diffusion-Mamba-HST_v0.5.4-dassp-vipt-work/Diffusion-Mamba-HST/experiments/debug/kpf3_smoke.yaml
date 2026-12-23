@@ -1,0 +1,15 @@
+variant: KPF3
+model:
+  ssm_backend: reference
+  diff_steps: 20
+data:
+  max_bands: 8
+  template_size: 16
+  search_size: 32
+train:
+  epochs: 2
+  batch_size: 2
+  workers: 0
+eval:
+  nfe: 2
+  warmup: 1

@@ -1,0 +1,14 @@
+START epoch 1: /tmp/dmhst041_bad/ck/epoch_001.pt
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/9a7d3ccaf24a/Diffusion-Mamba-HST/scripts/watch_epochs.py", line 107, in <module>
+    monitor(a)
+  File "/workspace/scratch/9a7d3ccaf24a/Diffusion-Mamba-HST/scripts/watch_epochs.py", line 82, in monitor
+    with (tmp/"eval.log").open("w") as f:subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,check=True)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-m', 'tracking.test', '--manifest', '/tmp/dmhst041_toy/manifest.json', '--checkpoint', '/tmp/dmhst041_bad/ck/epoch_001.pt', '--out', '/tmp/dmhst041_bad/eval/.epoch_001.partial-lhv92p84', '--split', 'validation', '--device', 'cpu', '--seed', '0', '--nfe', '2', '--cpu-threads', '2']' returned non-zero exit status 1.
+INTENTIONAL_CORRUPT_EXIT=1
+NO_COMPLETE_MARKER=true

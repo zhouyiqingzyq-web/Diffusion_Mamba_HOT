@@ -1,0 +1,3 @@
+DaSSP-Net official source, commit dd78e70e9abd1b3f340d442819927bef8a26c593, from https://github.com/hscv/DaSSP-Net.
+
+Copied files are listed by name in this directory (12 Python source files). Import paths were changed from absolute to package-relative so this isolated project package can import them without colliding with its own `lib` package. The source checkout's working tree also had two diagnostic `print` calls removed from `vit_ce_prompt_all.py` relative to the named commit; no model computation changed in that diff. No LICENSE file was present in the referenced checkout; do not redistribute these source copies without checking upstream terms.

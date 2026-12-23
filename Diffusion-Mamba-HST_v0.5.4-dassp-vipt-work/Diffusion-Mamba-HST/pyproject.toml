@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "dmhst"
+version = "0.5.3"
+description = "Independent hyperspectral tracking controlled experiments"
+requires-python = ">=3.9"
+dependencies = ["torch>=2.4", "numpy>=1.24", "PyYAML>=6", "Pillow>=10", "scipy>=1.10", "tifffile>=2023.7", "opencv-python>=4.8", "tensorboard>=2.14", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+native = ["mamba-ssm==2.2.5", "causal-conv1d==1.5.2"]
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dmhst*", "lib*", "tracking*", "scripts*", "configs"]
+
+[tool.setuptools.package-data]
+configs = ["*.yaml"]

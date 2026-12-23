@@ -1,0 +1,30 @@
+# KT3-selected successor; original KT3 and other variants remain unchanged.
+# Four factorial variants share encoder, temporal SSM, response target and loss.
+common:
+  model:
+    temporal_kind: ssm
+    group_prompts: true
+    temporal_group: true
+    temporal_current_read: true
+    response_style: local
+    decoder_condition_cache: true
+    template_cache: true
+    # Mixed uniform / actual DDIM grid training only affects diffusion models.
+    diffusion_grid_prob: 0.25
+    diffusion_train_nfe: 4
+variants:
+  KP0: {base: A0}
+  KP1: {base: A1}
+  KP2: {base: A2}
+  KP3: {base: A3}
+  KP3_no_group_prompt: {base: A3, model: {group_prompts: false}}
+  KP3_no_group_state: {base: A3, model: {temporal_group: false}}
+  KP3_no_current: {base: A3, model: {temporal_current_read: false}}
+  KP3_old_target: {base: A3, model: {response_style: legacy}}
+  KP3_uniform: {base: A3, model: {diffusion_grid_prob: 0.0}}
+  KP3_no_cache: {base: A3, model: {decoder_condition_cache: false, template_cache: false}}
+  KP3_gffn: {base: A3, model: {decoder_ffn: local_gated}}
+  KP3_spec: {base: A3, model: {enhanced_spectral_ssm: true}}
+  KP3_balanced: {base: A3, train: {sampling: domain_balanced}}
+  KP3_moe: {base: A3, model: {experts: 4, expert_topk: 2}}
+  KP3_sc: {base: A3, model: {self_condition: true}}

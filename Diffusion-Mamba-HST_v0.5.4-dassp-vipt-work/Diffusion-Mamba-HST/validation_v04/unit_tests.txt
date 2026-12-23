@@ -1,0 +1,48 @@
+test_all_invalid_negative (test_core.Core.test_all_invalid_negative) ... ok
+test_all_variants (test_core.Core.test_all_variants) ... ok
+test_audit (test_core.Core.test_audit) ... ok
+test_band_padding (test_core.Core.test_band_padding) ... ok
+test_cross_split_group_collision (test_core.Core.test_cross_split_group_collision) ... ok
+test_diffusion (test_core.Core.test_diffusion) ... ok
+test_geometry_roundtrip (test_core.Core.test_geometry_roundtrip) ... ok
+test_masked_band_invariance (test_core.Core.test_masked_band_invariance) ... ok
+test_masked_scan (test_core.Core.test_masked_scan) ... ok
+test_metric (test_core.Core.test_metric) ... ok
+test_no_future_annotation (test_core.Core.test_no_future_annotation) ... ok
+test_raw_mosaic_order (test_core.Core.test_raw_mosaic_order) ... ok
+test_clip_indices_shared_template (test_enhanced.Enhanced.test_clip_indices_shared_template) ... ok
+test_mixed_sensor_mask_and_experts (test_enhanced.Enhanced.test_mixed_sensor_mask_and_experts) ... ok
+test_negative_loss_and_offset_roundtrip (test_enhanced.Enhanced.test_negative_loss_and_offset_roundtrip) ... ok
+test_no_future_annotation (test_enhanced.Enhanced.test_no_future_annotation) ... ok
+test_prior_strict_local_load (test_enhanced.Enhanced.test_prior_strict_local_load) ... ok
+test_temporal_state_bptt_and_nfe (test_enhanced.Enhanced.test_temporal_state_bptt_and_nfe) ... ok
+test_variants (test_enhanced.Enhanced.test_variants) ... ok
+test_all_plus_variants_forward_backward_and_predict (test_kt3_plus.KT3PlusTests.test_all_plus_variants_forward_backward_and_predict) ... ok
+test_cache_parity_and_call_counts (test_kt3_plus.KT3PlusTests.test_cache_parity_and_call_counts) ... ok
+test_config_rejects_inconsistent_slots (test_kt3_plus.KT3PlusTests.test_config_rejects_inconsistent_slots) ... ok
+test_current_recurrence_has_one_frame_gradient (test_kt3_plus.KT3PlusTests.test_current_recurrence_has_one_frame_gradient) ... ok
+test_factorial_controls (test_kt3_plus.KT3PlusTests.test_factorial_controls) ... ok
+test_invalid_bands_nfe_invariant_and_reset (test_kt3_plus.KT3PlusTests.test_invalid_bands_nfe_invariant_and_reset) ... ok
+test_local_target_and_decoding_round_trip (test_kt3_plus.KT3PlusTests.test_local_target_and_decoding_round_trip) ... ok
+test_original_variant_unchanged (test_kt3_plus.KT3PlusTests.test_original_variant_unchanged) ... ok
+test_schedule_and_absence (test_kt3_plus.KT3PlusTests.test_schedule_and_absence) ... ok
+test_actor_owns_training (test_layout.Layout.test_actor_owns_training) ... ok
+test_compatibility_aliases (test_layout.Layout.test_compatibility_aliases) ... ok
+test_direct_script_training_entry (test_layout.Layout.test_direct_script_training_entry) ... ok
+test_online_lifecycle (test_layout.Layout.test_online_lifecycle) ... ok
+test_deep_prior_mock_load (test_v03.V03.test_deep_prior_mock_load) ... ok
+test_domain_balanced_sampler (test_v03.V03.test_domain_balanced_sampler) ... ok
+test_online_no_future_annotation_and_reset (test_v03.V03.test_online_no_future_annotation_and_reset) ... ok
+test_points_roundtrip (test_v03.V03.test_points_roundtrip) ... ok
+test_refinement_determinism_and_budget (test_v03.V03.test_refinement_determinism_and_budget) ... ok
+test_scan_rectangular (test_v03.V03.test_scan_rectangular) ... ok
+test_self_condition_passes (test_v03.V03.test_self_condition_passes) ... ok
+test_spectral_invalid_nan (test_v03.V03.test_spectral_invalid_nan) ... ok
+test_step_cache_and_selectivity (test_v03.V03.test_step_cache_and_selectivity) ... ok
+test_streaming_cache_bptt_and_nfe (test_v03.V03.test_streaming_cache_bptt_and_nfe) ... ok
+test_variants (test_v03.V03.test_variants) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 16.183s
+
+OK

@@ -1,0 +1,26 @@
+# Verified on this server, 2026-12-21. Native 16-bit PNG mosaics only.
+# value_scale=1023 follows the existing SST-SAMTrack HOT2023 native adapter;
+# sampled raw frames include 1024, so a few normalized values can exceed 1.
+root: /data/zhouyiqing/tmp/OSTrack/OSTrack-main/data/HOT2023
+protocol: training_validation
+split_roots:
+  train: [training]
+  validation: [validation]
+derived_roots:
+  train: [training/HSI-RedNIR-FalseColor, training/HSI-VIS-FalseColor, training/HSI-NIR-FalseColor]
+  validation: [validation/HSI-RedNIR-FalseColor, validation/HSI-VIS-FalseColor, validation/HSI-NIR-FalseColor]
+# User confirmed these same-name VIS pairs are distinct recordings on 2026-12-21.
+# Exact raw and decoded content collisions remain forbidden by the full audit.
+confirmed_distinct_groups: [VIS/basketball, VIS/board, VIS/bus, VIS/bus2, VIS/car2, VIS/car3, VIS/kangaroo, VIS/pedestrian2, VIS/rider1, VIS/rider2, VIS/toy2]
+# User confirmed shared imagery with separately tracked targets on 2026-12-21.
+# These 71 corresponding pairs have different PNG file hashes but identical
+# decoded pixels. Only these pairs are exempt from decoded-content collision failure.
+confirmed_shared_frames:
+  - {train_id: training/HSI-VIS/car5, validation_id: validation/HSI-VIS/pedestrain, train_first: '0231.png', validation_first: '0001.png', count: 71}
+sets:
+  - {split: train, domain: RedNIR, sequence_glob: 'training/HSI-RedNIR/*', frames_glob: '*.png', gt: groundtruth_rect.txt, layout: mosaic, mosaic_shape: [4, 4], band_order: [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [1, 1], [1, 2], [1, 3], [2, 0], [2, 1], [2, 2], [2, 3], [3, 0], [3, 1], [3, 2]], value_scale: 1023.0}
+  - {split: train, domain: VIS, sequence_glob: 'training/HSI-VIS/*', frames_glob: '*.png', gt: groundtruth_rect.txt, layout: mosaic, mosaic_shape: [4, 4], band_order: [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [1, 1], [1, 2], [1, 3], [2, 0], [2, 1], [2, 2], [2, 3], [3, 0], [3, 1], [3, 2], [3, 3]], value_scale: 1023.0}
+  - {split: train, domain: NIR, sequence_glob: 'training/HSI-NIR/*', frames_glob: '*.png', gt: groundtruth_rect.txt, layout: mosaic, mosaic_shape: [5, 5], band_order: [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [2, 0], [2, 1], [2, 2], [2, 3], [2, 4], [3, 0], [3, 1], [3, 2], [3, 3], [3, 4], [4, 0], [4, 1], [4, 2], [4, 3], [4, 4]], value_scale: 1023.0}
+  - {split: validation, domain: RedNIR, sequence_glob: 'validation/HSI-RedNIR/*', frames_glob: '*.png', gt: groundtruth_rect.txt, layout: mosaic, mosaic_shape: [4, 4], band_order: [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [1, 1], [1, 2], [1, 3], [2, 0], [2, 1], [2, 2], [2, 3], [3, 0], [3, 1], [3, 2]], value_scale: 1023.0}
+  - {split: validation, domain: VIS, sequence_glob: 'validation/HSI-VIS/*', frames_glob: '*.png', gt: groundtruth_rect.txt, layout: mosaic, mosaic_shape: [4, 4], band_order: [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [1, 1], [1, 2], [1, 3], [2, 0], [2, 1], [2, 2], [2, 3], [3, 0], [3, 1], [3, 2], [3, 3]], value_scale: 1023.0}
+  - {split: validation, domain: NIR, sequence_glob: 'validation/HSI-NIR/*', frames_glob: '*.png', gt: groundtruth_rect.txt, layout: mosaic, mosaic_shape: [5, 5], band_order: [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [2, 0], [2, 1], [2, 2], [2, 3], [2, 4], [3, 0], [3, 1], [3, 2], [3, 3], [3, 4], [4, 0], [4, 1], [4, 2], [4, 3], [4, 4]], value_scale: 1023.0}

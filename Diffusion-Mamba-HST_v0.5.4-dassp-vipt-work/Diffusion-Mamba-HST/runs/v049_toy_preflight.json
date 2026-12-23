@@ -1,0 +1,35 @@
+{
+  "diagnostic_only": true,
+  "synthetic_manifest": true,
+  "env": {
+    "torch": "2.7.0+cu126",
+    "python": "3.9.0",
+    "device": "cpu",
+    "gpu": null,
+    "cuda": "12.6",
+    "threads": 2,
+    "mamba_ssm": "2.2.5",
+    "causal_conv1d": "1.5.2"
+  },
+  "rows": [
+    {
+      "variant": "KPF4",
+      "loss": 15.109919548034668,
+      "grad_norm": 112.47631072998047,
+      "seconds_train_step": 0.6611644269432873,
+      "batch": [
+        2,
+        3,
+        8,
+        32,
+        32
+      ],
+      "params_total": 89976629,
+      "params_trainable": 32530997,
+      "cuda_peak_training_mib": null,
+      "decoder_calls": 2,
+      "template_cache_bytes": 8192,
+      "cache_bytes": 45056
+    }
+  ]
+}

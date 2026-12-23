@@ -1,0 +1,5 @@
+variant,nfe,mode,seeds,synthetic,AUC_mean,AUC_std,DP20_mean,DP20_std,mean_iou_mean,mean_iou_std,fps_mean,p95_ms_mean,cuda_peak_mib_max,params_total,params_trainable,visual_cache_bytes,template_cache_bytes,partial_profiler_flops_mean
+KP0,0,direct,1,True,0.0,,0.0,,0.0,,167.80638244300692,10.024090900037663,,25507,25507,2816,2048,
+KP1,0,direct,1,True,0.01904761904761905,,0.2,,0.013611502449925064,,142.11690058711184,7.650646349929957,,27011,27011,2816,2048,
+KP2,2,diffusion,1,True,0.0,,0.0,,0.0,,182.46656514640088,5.805103899990627,,25507,25507,2816,2048,
+KP3,2,diffusion,1,True,0.02380952380952381,,0.2,,0.02037330820006141,,102.8647503812729,11.077444950001336,,27011,27011,2816,2048,

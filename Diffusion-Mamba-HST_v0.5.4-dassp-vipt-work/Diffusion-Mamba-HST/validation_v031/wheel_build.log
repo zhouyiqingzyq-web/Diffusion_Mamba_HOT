@@ -1,0 +1,12 @@
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: dmhst
+  Building wheel for dmhst (pyproject.toml): started
+  Building wheel for dmhst (pyproject.toml): finished with status 'done'
+  Created wheel for dmhst: filename=dmhst-0.3.1-py3-none-any.whl size=67033 sha256=99ee2f6c7ee5c13b719a3aeedbdfd92c15e4ab4977d81c4dad4402fba739abb2
+  Stored in directory: /tmp/pip-ephem-wheel-cache-23gbb510/wheels/9a/19/de/4f1f2b8210f9f0e4f5684d75fe3e1e4ae86eda33d82010e026
+Successfully built dmhst
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip

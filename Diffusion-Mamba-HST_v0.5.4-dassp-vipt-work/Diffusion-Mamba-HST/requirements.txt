@@ -1,0 +1,12 @@
+torch>=2.4
+numpy>=1.24
+PyYAML>=6
+Pillow>=10
+scipy>=1.10
+tifffile>=2023.7
+opencv-python>=4.8
+tensorboard>=2.14
+matplotlib>=3.7
+# Native CUDA extension versions verified in SSTtrack_newenv:
+# mamba-ssm==2.2.5
+# causal-conv1d==1.5.2

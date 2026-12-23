@@ -1,0 +1,36 @@
+{
+  "physical_bands": 7,
+  "padded_bands": 8,
+  "timing_breakdown": {
+    "context_calls": 5,
+    "denoise_calls": 20,
+    "context_ms_per_frame": 3.5778508000021247,
+    "denoise_ms_per_frame": 7.645340000021861,
+    "denoise_ms_per_call": 1.9113350000054652,
+    "warning": "separate synchronized diagnostic timings; excluded from primary latency"
+  },
+  "synthetic_inputs": true,
+  "synthetic_train": true,
+  "variant": "H3",
+  "params_total": 21331,
+  "params_trainable": 21331,
+  "decoder_calls": 4,
+  "diffusion_nfe": 4,
+  "mean_ms": 11.499219000006633,
+  "p95_ms": 12.07795360005548,
+  "fps": 86.96242762220835,
+  "peak_allocated_mib": null,
+  "partial_profiler_flops": 1264550,
+  "flops_warning": "Profiler counts only supported operators; selective scan/custom CUDA and other operations may be missing; not comparable as complete GFLOPs.",
+  "env": {
+    "torch": "2.7.1+cpu",
+    "python": "3.12.16",
+    "device": "cpu",
+    "gpu": null,
+    "cuda": null,
+    "threads": 2,
+    "mamba_ssm": null,
+    "causal_conv1d": null
+  },
+  "debug_max_batches": 0
+}
