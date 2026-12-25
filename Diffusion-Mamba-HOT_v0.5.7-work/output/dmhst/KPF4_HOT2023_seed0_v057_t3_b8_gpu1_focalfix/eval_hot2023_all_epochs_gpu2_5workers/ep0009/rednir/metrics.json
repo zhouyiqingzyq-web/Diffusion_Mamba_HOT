@@ -1,0 +1,98 @@
+{
+  "config": "dm_hot_deep_all",
+  "dataset": "HOT23VAL",
+  "box_clip_margin": 0,
+  "metric_box_scale": 1,
+  "metric_gt_protocol": "scale * evaluation_gt",
+  "domain": "rednir",
+  "checkpoint": "/data/zhouyiqing/tmp/Diffusion_Mamba_HOT/output/dmhst/KPF4_HOT2023_seed0_v057_t3_b8_gpu1_focalfix/checkpoints/train/vipt/dm_hot_deep_all/all_ViPTrack_ep0009.pth.tar",
+  "multi_template_history": "predicted",
+  "multi_template_query": "recurrent",
+  "sequences": 11,
+  "auc": 0.5574103825467461,
+  "seed": 0,
+  "per_sequence_auc": {
+    "ball&mirror9": 0.804761904761905,
+    "cards16": 0.5587301587301587,
+    "cards19": 0.44502164502164504,
+    "dice2": 0.47619047619047616,
+    "duck5": 0.6241758241758243,
+    "partylights6": 0.1579047619047619,
+    "pool10": 0.2828571428571428,
+    "pool11": 0.7885714285714284,
+    "rainystreet10": 0.7077056277056277,
+    "rainystreet16": 0.43547619047619035,
+    "whitecup1": 0.8501190476190478
+  },
+  "history_diagnostics": {
+    "ball&mirror9": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 249
+    },
+    "cards16": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 374
+    },
+    "cards19": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 274
+    },
+    "dice2": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 449
+    },
+    "duck5": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 324
+    },
+    "partylights6": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 249
+    },
+    "pool10": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 249
+    },
+    "pool11": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 249
+    },
+    "rainystreet10": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 274
+    },
+    "rainystreet16": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 399
+    },
+    "whitecup1": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 399
+    }
+  },
+  "severe_drift_sequence_rate": 0.6363636363636364,
+  "severe_drift_frame_rate": 0.24057142857142857,
+  "severe_drift_definition": "three consecutive frames with IoU < 0.1"
+}

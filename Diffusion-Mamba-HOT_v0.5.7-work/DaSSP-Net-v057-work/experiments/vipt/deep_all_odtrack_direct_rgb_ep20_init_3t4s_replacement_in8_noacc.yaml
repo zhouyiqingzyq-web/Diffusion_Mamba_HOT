@@ -1,0 +1,95 @@
+# Direct ViPT/TMoE 3+4 clips with ODTrack-style replacement sampling.
+# Fresh optimizer from the 3+2 direct-head epoch 20; physical batch 8, no accumulation.
+DATA:
+  SAMPLER_MODE: odtrack_ordered
+  FALSE_COLOR_ORDER: RGB
+  EARLY_CLIP_PROB: 0.3
+  MAX_SAMPLE_INTERVAL: 400
+  MEAN: [0.485, 0.456, 0.406]
+  STD: [0.229, 0.224, 0.225]
+  TEMPLATE:
+    NUMBER: 3
+    SIZE: 128
+    FACTOR: 2.0
+    CENTER_JITTER: 0
+    SCALE_JITTER: 0
+  SEARCH:
+    NUMBER: 4
+    SIZE: 256
+    FACTOR: 4.0
+    CENTER_JITTER: 3.5
+    SCALE_JITTER: 0.5
+  TRAIN:
+    DATASETS_NAME: [HSI_train_all]
+    DATASETS_RATIO: [1]
+    SAMPLE_PER_EPOCH: 640
+    INTERNAL_BATCH_SIZE: 8
+  VAL:
+    DATASETS_NAME: [null]
+    DATASETS_RATIO: [1]
+    SAMPLE_PER_EPOCH: 10000
+MODEL:
+  PRETRAIN_FILE: ''
+  WARM_START_FILE: /data/zhouyiqing/tmp/HyperDasspSMP/DaSSP-Net/pretrained_model/odtrack_direct_rgb_3t2s_ep0020.pth.tar
+  TRAIN_FROM_SCRATCH: true
+  EXTRA_MERGER: false
+  RETURN_INTER: false
+  BACKBONE:
+    TYPE: vit_base_patch16_224_ce_prompt_all
+    STRIDE: 16
+    CE_LOC: [3, 6, 9]
+    CE_KEEP_RATIO: [0.7, 0.7, 0.7]
+    CE_TEMPLATE_RANGE: CTR_POINT
+  HEAD:
+    TYPE: CENTER
+    NUM_CHANNELS: 256
+  GMMT:
+    ENABLED: false
+    CONDITION_LEVEL: late  # reuse the late RGB/HSI maps for the recurrent state
+  TEMPORAL:
+    MODE: multi_template
+    INIT_FILE: ''
+    PRESERVE_FIRST_TOKEN: true
+    NUM_TOKENS: 4
+  TMOE:
+    ENABLED: true
+    LAST_LAYERS: 2
+    RANK: 8
+    NUM_EXPERTS: 4
+    ALPHA: 8.0
+TRAIN:
+  CLIP_SUPERVISION: odtrack_direct_all
+  GRAD_ACCUM_STEPS: 1
+  BATCH_SIZE: 1
+  EPOCH: 20
+  LR: 8.0e-05
+  TMOE_LR: 2.0e-05
+  VERIFY_TMOE_GRAD: true
+  SCRATCH_WARMUP_EPOCHS: 2
+  GIOU_WEIGHT: 2.0
+  L1_WEIGHT: 5.0
+  BACKBONE_MULTIPLIER: 0.5
+  DROP_PATH_RATE: 0.0
+  CE_START_EPOCH: 1
+  CE_WARM_EPOCH: 4
+  GRAD_CLIP_NORM: 1.0
+  NUM_WORKER: 4
+  OPTIMIZER: ADAMW
+  WEIGHT_DECAY: 0.01
+  PRINT_INTERVAL: 20
+  SCHEDULER:
+    TYPE: scratch_cosine
+  VAL_EPOCH_INTERVAL: 5
+  AMP: true
+  PROMPT:
+    TYPE: vipt_deep
+    DATATYPE: hsi
+  FIX_BN: false
+  SAVE_EPOCH_INTERVAL: 1
+  SAVE_LAST_N_EPOCH: 20
+TEST:
+  EPOCH: 20
+  SEARCH_FACTOR: 4.0
+  SEARCH_SIZE: 256
+  TEMPLATE_FACTOR: 2.0
+  TEMPLATE_SIZE: 128

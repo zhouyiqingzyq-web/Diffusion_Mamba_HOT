@@ -1,0 +1,123 @@
+# New method v3: retain the v2 fixed Qwen priors; add separate ROI/context/text/online-spectral
+# Query reads, retain the fixed HSI prototype for attention bias, and add a zero-init
+# target-Query localization residual. No quality gate or crop-policy change.
+# ReasoningTrack motivates first-frame description generation; the HSI gate and fusion are this project's design.
+# Warm start model only from fixed-anchor epoch 8; fresh optimizer and 20 new epochs.
+# Research extension: four first-target-conditioned queries, one state per
+# ViPT stage, predicted dynamic template, and HSI-embedding prototype.
+# DaSSP contributes the fixed first image template, HSI prompts, CE blocks,
+# and CENTER head. SPMTrack motivates detached frame-to-frame query transfer.
+# The per-layer recurrence, directional attention and spectral prototype are
+# original to this project. There is no confidence/quality head or score gate.
+DATA:
+  SAMPLER_MODE: odtrack_ordered
+  FALSE_COLOR_ORDER: RGB
+  EARLY_CLIP_PROB: 0.3
+  MAX_SAMPLE_INTERVAL: 400
+  MEAN: [0.485, 0.456, 0.406]
+  STD: [0.229, 0.224, 0.225]
+  TEMPLATE:
+    NUMBER: 1
+    SIZE: 128
+    FACTOR: 2.0
+    CENTER_JITTER: 0
+    SCALE_JITTER: 0
+  SEARCH:
+    NUMBER: 4
+    SIZE: 256
+    FACTOR: 4.0
+    CENTER_JITTER: 3.5
+    SCALE_JITTER: 0.5
+  TRAIN:
+    DATASETS_NAME: [HSI_train_all]
+    DATASETS_RATIO: [1]
+    SAMPLE_PER_EPOCH: 320
+    INTERNAL_BATCH_SIZE: 4
+  VAL:
+    DATASETS_NAME: [null]
+    DATASETS_RATIO: [1]
+    SAMPLE_PER_EPOCH: 10000
+MODEL:
+  PRETRAIN_FILE: ''
+  WARM_START_FILE: /data/zhouyiqing/tmp/HyperDasspSMP/DaSSP-Net/output/output_layerwise_hot2023_qwen_fixed_anchor_v1/checkpoints/train/vipt/layerwise_hot2023_qwen_fixed_anchor_v1/all_ViPTrack_ep0008.pth.tar
+  TRAIN_FROM_SCRATCH: true
+  EXTRA_MERGER: false
+  RETURN_INTER: false
+  BACKBONE:
+    TYPE: vit_base_patch16_224_ce_prompt_all
+    STRIDE: 16
+    CE_LOC: [3, 6, 9]
+    CE_KEEP_RATIO: [0.7, 0.7, 0.7]
+    CE_TEMPLATE_RANGE: CTR_POINT
+  HEAD:
+    TYPE: CENTER
+    NUM_CHANNELS: 256
+  GMMT:
+    ENABLED: false
+    CONDITION_LEVEL: late
+  TEMPORAL:
+    MODE: layerwise_spectral_query
+    INIT_FILE: ''
+    PRESERVE_FIRST_TOKEN: false
+    NUM_TOKENS: 4
+    QUERY_IN_BACKBONE: true
+    QUERY_TRANSFER: backbone_direct
+    IMAGE_TEMPLATE_MODE: fixed_dynamic
+    VIT_MEMORY: false
+    PROTOTYPE_MOMENTUM: 0.1
+  SEMANTIC:
+    ENABLED: true
+    TEXT_DIM: 2048
+    CACHE_ROOT: /data/zhouyiqing/tmp/HyperDasspSMP/DaSSP-Net/cache/qwen_hot2023_token_priors_v2
+    TOKEN_PRIORS: true
+    STRUCTURED_FUSION: true
+    QUERY_STAGES: [2, 5, 8, 11]
+    SPECTRAL_LOSS_WEIGHT: 0.02
+    TEST_SPLIT: validation
+  TMOE:
+    ENABLED: true
+    PLACEMENT: inside_trainable_transformer
+    LAST_LAYERS: 12
+    ALL_LAYERS: true
+    RANK: 64
+    NUM_EXPERTS: 4
+    ALPHA: 64.0
+    TRAINABLE_TRANSFORMER: true
+TRAIN:
+  CLIP_SUPERVISION: layerwise_spectral_query_all
+  RESUME_FILE: ''
+  GRAD_ACCUM_STEPS: 1
+  BACKBONE_CHECKPOINT: true
+  BATCH_SIZE: 1
+  EPOCH: 20
+  LR: 2.0e-05
+  TMOE_LR: 5.0e-06
+  VERIFY_TMOE_GRAD: true
+  SCRATCH_WARMUP_EPOCHS: 2
+  GIOU_WEIGHT: 2.0
+  L1_WEIGHT: 5.0
+  BACKBONE_MULTIPLIER: 0.5
+  DROP_PATH_RATE: 0.0
+  CE_START_EPOCH: 1
+  CE_WARM_EPOCH: 4
+  GRAD_CLIP_NORM: 1.0
+  NUM_WORKER: 4
+  OPTIMIZER: ADAMW
+  WEIGHT_DECAY: 0.01
+  PRINT_INTERVAL: 20
+  SCHEDULER:
+    TYPE: scratch_cosine
+  VAL_EPOCH_INTERVAL: 5
+  AMP: true
+  PROMPT:
+    TYPE: vipt_deep
+    DATATYPE: hsi
+  FIX_BN: false
+  SAVE_EPOCH_INTERVAL: 1
+  SAVE_LAST_N_EPOCH: 20
+TEST:
+  EPOCH: 20
+  SEARCH_FACTOR: 4.0
+  SEARCH_SIZE: 256
+  TEMPLATE_FACTOR: 2.0
+  TEMPLATE_SIZE: 128

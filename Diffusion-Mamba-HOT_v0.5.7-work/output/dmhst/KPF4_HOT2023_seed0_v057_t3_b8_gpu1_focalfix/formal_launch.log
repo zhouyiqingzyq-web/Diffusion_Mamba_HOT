@@ -1,0 +1,7 @@
+[v057 T3 B8 GPU1 focal-loss fix launch]
+Fix: FocalLoss clamps prediction to [1e-6, 1-1e-6]; trainer finite-loss guard enabled
+Command: CUDA_VISIBLE_DEVICES=1 /data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/bin/python DaSSP-Net-v057-work/tracking/train.py --script vipt --config dm_hot_deep_all --save_dir output/dmhst/KPF4_HOT2023_seed0_v057_t3_b8_gpu1_focalfix --mode single
+PID: 939028
+PID=940481
+Direct entry: lib/train/run_training.py (tracking/train.py wrapper had wrong cwd/system-python resolution)
+Direct PID=944096

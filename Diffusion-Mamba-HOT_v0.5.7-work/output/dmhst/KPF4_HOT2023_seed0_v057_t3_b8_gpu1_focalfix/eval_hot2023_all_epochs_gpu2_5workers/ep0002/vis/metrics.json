@@ -1,0 +1,343 @@
+{
+  "config": "dm_hot_deep_all",
+  "dataset": "HOT23VAL",
+  "box_clip_margin": 0,
+  "metric_box_scale": 1,
+  "metric_gt_protocol": "scale * evaluation_gt",
+  "domain": "vis",
+  "checkpoint": "/data/zhouyiqing/tmp/Diffusion_Mamba_HOT/output/dmhst/KPF4_HOT2023_seed0_v057_t3_b8_gpu1_focalfix/checkpoints/train/vipt/dm_hot_deep_all/all_ViPTrack_ep0002.pth.tar",
+  "multi_template_history": "predicted",
+  "multi_template_query": "recurrent",
+  "sequences": 46,
+  "auc": 0.6203648438386403,
+  "seed": 0,
+  "per_sequence_auc": {
+    "ball": 0.6877714285714285,
+    "ball&mirror9": 0.8196190476190476,
+    "basketball": 0.6246799795186891,
+    "board": 0.7360226468506723,
+    "book": 0.8083353141589414,
+    "bus": 0.7153762268266084,
+    "bus2": 0.8010517090271692,
+    "campus": 0.28351873536299765,
+    "car": 0.7873644507307873,
+    "car2": 0.7942566339512903,
+    "car3": 0.6496906919867644,
+    "card": 0.714541730670763,
+    "cards16": 0.824888888888889,
+    "cards19": 0.43255411255411247,
+    "coin": 0.18536273569830616,
+    "coke": 0.5663474692202461,
+    "dice2": 0.7153439153439153,
+    "drive": 0.7747783251231526,
+    "duck5": 0.6451282051282051,
+    "excavator": 0.8262522573899819,
+    "face": 0.8125960061443933,
+    "face2": 0.7423599502807424,
+    "forest": 0.606648697214735,
+    "forest2": 0.700380427653155,
+    "fruit": 0.4913733609385783,
+    "hand": 0.6891821946169772,
+    "kangaroo": 0.6654456654456654,
+    "paper": 0.5733127783487495,
+    "partylights6": 0.34819047619047616,
+    "pedestrain": 0.6772486772486773,
+    "pedestrian2": 0.5421749967204513,
+    "player": 0.7702552719200886,
+    "playground": 0.4292857142857142,
+    "pool10": 0.25180952380952376,
+    "pool11": 0.2588571428571428,
+    "rainystreet10": 0.47012987012987023,
+    "rainystreet16": 0.35833333333333334,
+    "rider1": 0.6240079365079365,
+    "rider2": 0.5263038548752834,
+    "rubik": 0.7557486873076227,
+    "student": 0.5208032708032708,
+    "toy1": 0.5883991894630193,
+    "toy2": 0.7534268283020363,
+    "trucker": 0.810385692738634,
+    "whitecup1": 0.8778571428571428,
+    "worker": 0.2993816219622672
+  },
+  "history_diagnostics": {
+    "ball": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 624
+    },
+    "ball&mirror9": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 249
+    },
+    "basketball": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 185
+    },
+    "board": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 470
+    },
+    "book": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 600
+    },
+    "bus": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 130
+    },
+    "bus2": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 325
+    },
+    "campus": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 975
+    },
+    "car": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 100
+    },
+    "car2": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 130
+    },
+    "car3": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 330
+    },
+    "card": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 929
+    },
+    "cards16": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 374
+    },
+    "cards19": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 274
+    },
+    "coin": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 148
+    },
+    "coke": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 730
+    },
+    "dice2": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 449
+    },
+    "drive": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 724
+    },
+    "duck5": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 324
+    },
+    "excavator": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 500
+    },
+    "face": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 278
+    },
+    "face2": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 1110
+    },
+    "forest": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 529
+    },
+    "forest2": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 362
+    },
+    "fruit": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 551
+    },
+    "hand": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 183
+    },
+    "kangaroo": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 116
+    },
+    "paper": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 277
+    },
+    "partylights6": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 249
+    },
+    "pedestrain": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 305
+    },
+    "pedestrian2": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 362
+    },
+    "player": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 900
+    },
+    "playground": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 799
+    },
+    "pool10": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 249
+    },
+    "pool11": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 249
+    },
+    "rainystreet10": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 274
+    },
+    "rainystreet16": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 399
+    },
+    "rider1": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 335
+    },
+    "rider2": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 209
+    },
+    "rubik": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 525
+    },
+    "student": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 395
+    },
+    "toy1": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 375
+    },
+    "toy2": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 600
+    },
+    "trucker": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 220
+    },
+    "whitecup1": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 399
+    },
+    "worker": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 1208
+    }
+  },
+  "severe_drift_sequence_rate": 0.6086956521739131,
+  "severe_drift_frame_rate": 0.1526850652585434,
+  "severe_drift_definition": "three consecutive frames with IoU < 0.1"
+}

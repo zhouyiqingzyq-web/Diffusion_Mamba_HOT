@@ -1,0 +1,97 @@
+=== compileall ===
+compileall: PASS
+=== smoke_test ===
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/helpers.py:7: FutureWarning: Importing from timm.models.helpers is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+HiViT prior strict=False audit: missing=22, unexpected=0, matched=0, mismatched=1, missing_first=['group_prompt', 'fuse', 'group_proj.0.weight', 'group_proj.0.bias'], unexpected_first=[], mismatched_first=['fuse']
+smoke_test: PASS (Mamba/temporal reset, diffusion/DDIM, HiViT freeze + PEFT gradients, checkpoint mismatch audit, previous-token reset, MoE, disabled equivalence, EMA)
+=== config_parse ===
+{'template': 128, 'search': 256, 'mamba': True, 'diffusion': True, 'hivit': False, 'prev': False, 'hybrid': False}
+=== cuda_status ===
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/torch/cuda/__init__.py:789: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+{'cuda_available': False, 'device_count': 0}
+=== process_status ===
+      4 S    tee DaSSP-Net-v057-work/docs/v057_validation_20261224.log
+=== model_optimizer_audit ===
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/helpers.py:7: FutureWarning: Importing from timm.models.helpers is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/data/zhouyiqing/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-23zxo_58 because there was an issue with the default path (/data/zhouyiqing/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Load pretrained model from: /data/zhouyiqing/tmp/HyperDasspSMP/DaSSP-Net/pretrained_model/ViPT_all.tar
+Load pretrained model: missing=335, unexpected=330
+Load pretrained model: missing non-new keys (first 8): ['backbone.patch_embed_prompt_hsi.proj.weight', 'backbone.patch_embed_prompt_hsi.proj.bias', 'backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv0_q.weight', 'backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv0_k.weight', 'backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv0_v.weight', 'backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv1_q.weight', 'backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv1_k.weight', 'backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv1_v.weight']
+Load pretrained model: unexpected keys (first 8): ['backbone.patch_embed_prompt_vis.proj.weight', 'backbone.patch_embed_prompt_vis.proj.bias', 'backbone.prompt_vis_blocks.0.conv0_0.weight', 'backbone.prompt_vis_blocks.0.conv0_0.bias', 'backbone.prompt_vis_blocks.0.conv0_1.weight', 'backbone.prompt_vis_blocks.0.conv0_1.bias', 'backbone.prompt_vis_blocks.0.conv1x1.weight', 'backbone.prompt_vis_blocks.0.conv1x1.bias']
+train_data_type: hsi
+Only training prompt parameters. They are: 
+Optimizer freeze audit: trainable=10,729,179/106,058,592 (10.116%), original_adapters_frozen=True
+Number of trainable params: 10.729179M
+{'hivit_body_trainable': [], 'hivit_peft_count': 12, 'optimizer_groups': 1, 'optimizer_tensors': 69, 'unique': 69, 'result': 'PASS'}
+=== entrypoint_help ===
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/torch/cuda/__init__.py:789: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+tracking/train.py --help: PASS
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/helpers.py:7: FutureWarning: Importing from timm.models.helpers is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/data/zhouyiqing/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-5emyjc_c because there was an issue with the default path (/data/zhouyiqing/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+tracking/test_hsi_mgpus_all.py --help: PASS
+=== temporal_full_config_parse ===
+{'MAMBA': True, 'DIFFUSION': True, 'HIVIT_PRIOR': True, 'PREV_SEARCH_MEM': True, 'TEMPORAL_INTERACT': True, 'HYBRID_ADAPTER': True}
+{'template': 128, 'search': 256, 'pretrain': '/data/zhouyiqing/tmp/HyperDasspSMP/DaSSP-Net/pretrained_model/ViPT_all.tar'}
+=== gpu1_launch_guard ===
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/torch/cuda/__init__.py:789: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+{'cuda_available': False, 'device_count': 0, 'gpu1_ready': False}
+formal_training: NOT_STARTED (GPU 1 unavailable; no process launched)
+=== final_compile_smoke ===
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/helpers.py:7: FutureWarning: Importing from timm.models.helpers is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+HiViT prior strict=False audit: missing=22, unexpected=0, matched=0, mismatched=1, missing_first=['group_prompt', 'fuse', 'group_proj.0.weight', 'group_proj.0.bias'], unexpected_first=[], mismatched_first=['fuse']
+smoke_test: PASS (Mamba/temporal reset, diffusion/DDIM, HiViT freeze + PEFT gradients, checkpoint mismatch audit, previous-token reset, MoE, disabled equivalence, EMA)
+=== full_temporal_build ===
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/helpers.py:7: FutureWarning: Importing from timm.models.helpers is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/data/zhouyiqing/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-qgdad435 because there was an issue with the default path (/data/zhouyiqing/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Load pretrained model from: /data/zhouyiqing/tmp/HyperDasspSMP/DaSSP-Net/pretrained_model/ViPT_all.tar
+Load pretrained model: missing=342, unexpected=330
+Load pretrained model: missing non-new keys (first 8): ['backbone.patch_embed_prompt_hsi.proj.weight', 'backbone.patch_embed_prompt_hsi.proj.bias', 'backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv0_q.weight', 'backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv0_k.weight', 'backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv0_v.weight', 'backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv1_q.weight', 'backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv1_k.weight', 'backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv1_v.weight']
+Load pretrained model: unexpected keys (first 8): ['backbone.patch_embed_prompt_vis.proj.weight', 'backbone.patch_embed_prompt_vis.proj.bias', 'backbone.prompt_vis_blocks.0.conv0_0.weight', 'backbone.prompt_vis_blocks.0.conv0_0.bias', 'backbone.prompt_vis_blocks.0.conv0_1.weight', 'backbone.prompt_vis_blocks.0.conv0_1.bias', 'backbone.prompt_vis_blocks.0.conv1x1.weight', 'backbone.prompt_vis_blocks.0.conv1x1.bias']
+train_data_type: hsi
+Only training prompt parameters. They are: 
+Optimizer freeze audit: trainable=11,911,133/107,240,546 (11.107%), original_adapters_frozen=True
+Number of trainable params: 11.911133M
+{'temporal_interact': True, 'optimizer_groups': 1, 'optimizer_tensors': 76, 'unique': 76, 'result': 'PASS'}
+=== temporal_layer_index_final ===
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/helpers.py:7: FutureWarning: Importing from timm.models.helpers is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/lib/python3.9/site-packages/timm/models/registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+HiViT prior strict=False audit: missing=22, unexpected=0, matched=0, mismatched=1, missing_first=['group_prompt', 'fuse', 'group_proj.0.weight', 'group_proj.0.bias'], unexpected_first=[], mismatched_first=['fuse']
+smoke_test: PASS (Mamba/temporal reset, diffusion/DDIM, HiViT freeze + PEFT gradients, checkpoint mismatch audit, previous-token reset, MoE, disabled equivalence, EMA)
+=== final_experiment_config_parse ===
+{'MAMBA': True, 'DIFFUSION': True, 'HIVIT_PRIOR': True, 'PREV_SEARCH_MEM': True, 'TEMPORAL_INTERACT': True, 'HYBRID_ADAPTER': True}
+{'template': 128, 'search': 256}

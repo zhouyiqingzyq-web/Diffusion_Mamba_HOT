@@ -1,0 +1,231 @@
+{
+  "config": "dm_hot_deep_all",
+  "dataset": "HOT23VAL",
+  "box_clip_margin": 0,
+  "metric_box_scale": 1,
+  "metric_gt_protocol": "scale * evaluation_gt",
+  "domain": "nir",
+  "checkpoint": "/data/zhouyiqing/tmp/Diffusion_Mamba_HOT/output/dmhst/KPF4_HOT2023_seed0_v057_t3_b8_gpu1_focalfix/checkpoints/train/vipt/dm_hot_deep_all/all_ViPTrack_ep0012.pth.tar",
+  "multi_template_history": "predicted",
+  "multi_template_query": "recurrent",
+  "sequences": 30,
+  "auc": 0.6817299956001865,
+  "seed": 0,
+  "per_sequence_auc": {
+    "basketball3": 0.1924960215448647,
+    "car11": 0.8448844884488448,
+    "car12": 0.7906855049712191,
+    "car49": 0.822857142857143,
+    "car50": 0.8463901689708141,
+    "car51": 0.6792717086834734,
+    "car52": 0.8284690220174091,
+    "car53": 0.21636904761904768,
+    "car59": 0.7822393822393823,
+    "car60": 0.8339140534262484,
+    "car61": 0.830146231721035,
+    "car62": 0.5175202156334232,
+    "car63": 0.8681803847366761,
+    "car64": 0.8683473389355741,
+    "car76": 0.5507246376811594,
+    "car77": 0.851510496671787,
+    "car78": 0.7687074829931972,
+    "car79": 0.79004329004329,
+    "car80": 0.8623693379790941,
+    "car81": 0.8592878592878593,
+    "car82": 0.746031746031746,
+    "car83": 0.8594847775175645,
+    "car84": 0.8031032637774209,
+    "car85": 0.843010752688172,
+    "pedestrian7": 0.3096116675452468,
+    "rider11": 0.7518443997317237,
+    "rider16": 0.6687370600414079,
+    "rider17": 0.19711399711399707,
+    "rider18": 0.19354838709677416,
+    "rider19": 0.4749999999999999
+  },
+  "history_diagnostics": {
+    "basketball3": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 777
+    },
+    "car11": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 100
+    },
+    "car12": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 181
+    },
+    "car49": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 149
+    },
+    "car50": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 154
+    },
+    "car51": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 101
+    },
+    "car52": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 92
+    },
+    "car53": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 159
+    },
+    "car59": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 184
+    },
+    "car60": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 81
+    },
+    "car61": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 126
+    },
+    "car62": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 158
+    },
+    "car63": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 150
+    },
+    "car64": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 67
+    },
+    "car76": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 137
+    },
+    "car77": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 92
+    },
+    "car78": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 118
+    },
+    "car79": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 131
+    },
+    "car80": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 163
+    },
+    "car81": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 110
+    },
+    "car82": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 104
+    },
+    "car83": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 121
+    },
+    "car84": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 177
+    },
+    "car85": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 154
+    },
+    "pedestrian7": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 270
+    },
+    "rider11": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 141
+    },
+    "rider16": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 183
+    },
+    "rider17": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 164
+    },
+    "rider18": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 123
+    },
+    "rider19": {
+      "history_updates": 0,
+      "history_guard_rejections": 0,
+      "multi_template_history": "predicted",
+      "tracked_frames": 159
+    }
+  },
+  "severe_drift_sequence_rate": 0.26666666666666666,
+  "severe_drift_frame_rate": 0.21787479406919275,
+  "severe_drift_definition": "three consecutive frames with IoU < 0.1"
+}

@@ -1,0 +1,37 @@
+v0.5.7 T=3/B=16 engineering validation
+Date: 2026-12-24
+
+Source checks performed:
+- lib/train/data/processing.py: ViPTProcessing(mode='sequence') stacks search frames as T,B,C,H,W.
+- lib/train/data/sampler.py: one TrackingSampler item selects one HSI domain and internal_batch_size samples.
+- lib/train/actors/vipt.py: added t3_temporal sequential actor path with reset and detached state write-back.
+- lib/models/vipt/ostrack_prompt.py and dm_hot_wrapper.py: explicit prev_score_map, spectral and SST token conditions.
+
+Configuration:
+- experiments/vipt/dm_hot_deep_all.yaml: SEARCH.NUMBER=3, TRAIN.BATCH_SIZE=16,
+  DATA.TRAIN.INTERNAL_BATCH_SIZE=1 (runtime same-domain batching changes this to 16),
+  LR=4e-5, AMP=True, CLIP_SUPERVISION=t3_temporal.
+- DIFFUSION: FiLM=True, CFG_DROP_PROB=0.1, CFG_SCALE=1.5,
+  USE_SPEC_TEMP_GUIDE=True.
+
+Validation commands and observed results:
+- python -m compileall -q lib scripts/smoke_test.py: PASS
+- python scripts/smoke_test.py: PASS (Mamba/temporal reset, diffusion/DDIM,
+  HiViT freeze/PEFT gradients, CFG/FiLM condition shapes, T=3 state reset,
+  MoE, disabled equivalence, EMA)
+- dm_hot_deep_all config load: SEARCH_NUMBER=3, BATCH_SIZE=16,
+  INTERNAL_BATCH_SIZE=1, LR=4e-5, DIFF_COND=True, CFG_SCALE=1.5
+- CPU model build: MODEL_BUILD_OK, 107280901 parameters
+- CPU model forward: three sequential frames returned score (1,1,16,16),
+  next tokens (1,256,768), finite=True for t=1,2,3.
+
+Training launch:
+- command: CUDA_VISIBLE_DEVICES=1 SSTtrack_newenv/bin/python -u tracking/train.py
+  --script vipt --config dm_hot_deep_all --save_dir
+  output/dmhst/KPF4_HOT2023_seed0_v057_t3_b16_gpu1_retry --mode single
+- same-domain batching message observed: loader_batch_size=1,
+  internal_batch_size=16 (effective B=16)
+- current process is kept in PTY session 56006.
+- train.log reached epoch 1 iter 130/5600 with Temporal/t3_frames=3,
+  Loss/diff=0.16241, Loss/moe_lb=0.01018, IoU=0.80055; no CUDA OOM or
+  mixed-band collate failure after the fix.

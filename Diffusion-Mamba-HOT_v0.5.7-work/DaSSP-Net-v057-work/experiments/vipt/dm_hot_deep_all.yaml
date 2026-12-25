@@ -1,0 +1,145 @@
+DATA:
+  MAX_SAMPLE_INTERVAL: 200
+  MEAN:
+  - 0.485
+  - 0.456
+  - 0.406
+  SEARCH:
+    CENTER_JITTER: 3
+    FACTOR: 4.0
+    SCALE_JITTER: 0.25
+    SIZE: 256
+    NUMBER: 3
+  STD:
+  - 0.229
+  - 0.224
+  - 0.225
+  TEMPLATE:
+    CENTER_JITTER: 0
+    FACTOR: 2.0
+    SCALE_JITTER: 0
+    SIZE: 128
+  TRAIN:
+    DATASETS_NAME:
+    - HSI_train_all # HSI_train_all, HSI_train_vis, HSI_train_nir, HSI_train_rednir
+    DATASETS_RATIO:
+    - 1
+    SAMPLE_PER_EPOCH: 2800
+    INTERNAL_BATCH_SIZE: 1 # effective batch is TRAIN.BATCH_SIZE; avoids hidden 32-way expansion for T=3
+  VAL: # did not use validation set
+    DATASETS_NAME:
+    - 
+    DATASETS_RATIO:
+    - 1
+    SAMPLE_PER_EPOCH: 10000
+MODEL:
+  PRETRAIN_FILE: "/data/zhouyiqing/tmp/HyperDasspSMP/DaSSP-Net/pretrained_model/ViPT_all.tar"
+  EXTRA_MERGER: False
+  RETURN_INTER: False
+  BACKBONE:
+    TYPE: vit_base_patch16_224_ce_prompt_all
+    STRIDE: 16
+    CE_LOC: [3, 6, 9]
+    CE_KEEP_RATIO: [0.7, 0.7, 0.7]
+    CE_TEMPLATE_RANGE: 'CTR_POINT'  # choose between ALL, CTR_POINT, CTR_REC, GT_BOX
+  HEAD:
+    TYPE: CENTER
+    NUM_CHANNELS: 256
+  MAMBA:
+    ENABLE: True
+    DEPTH: 2
+    D_STATE: 16
+    SCAN_MODE: bidir
+    USE_TEMPORAL_STATE: True
+  DIFFUSION:
+    ENABLE: True
+    NUM_STEPS: 1000
+    DDIM_STEPS: 2
+    EARLY_EXIT_STEP: 0
+    BETA_SCHEDULE: linear
+    LOSS_WEIGHT: 0.5
+    USE_FILM_COND: True
+    CFG_DROP_PROB: 0.1
+    CFG_SCALE: 1.5
+    USE_SPEC_TEMP_GUIDE: True
+  HIVIT_PRIOR:
+    ENABLE: True
+    CKPT_PATH: ''
+    NUM_GROUPS: 4
+    FREEZE: True
+    FUSE_INIT: 0.0
+    FREEZE_RATIO: 1.0
+    UNFREEZE_LAST_N_LAYERS: 0
+    PROMPT_ENABLE: True
+    ADAPTER_ENABLE: True
+    INTERACTION_ENABLE: True
+    ADAPTER_DIM: 32
+    INTERACTION_HEADS: 4
+  PREV_SEARCH_MEM:
+    ENABLE: True
+    DETACH: True
+    CONF_GATE: True
+    FUSE_INIT: 0.0
+  TEMPORAL_INTERACT:
+    ENABLE: True
+    DEPTH: 2
+    LAYER_INDICES: []
+    DETACH: True
+    CONF_GATE: True
+    FUSE_INIT: 0.0
+    ANCHOR_FUSE: 0.1
+  BACKBONE_FREEZE:
+    FREEZE_BACKBONE: True
+    # Train the native HSI ViPT prompt path together with the v057 adapters.
+    # The RGB/other-domain prompt branches remain excluded by the HSI name
+    # filter in get_optimizer_scheduler().
+    FREEZE_ORIG_ADAPTERS: False
+    UNFREEZE_LAST_N_BLOCKS: 0
+  HYBRID_ADAPTER:
+    ENABLE: True
+    NUM_EXPERTS: 3
+    TOP_K: 1
+    MAMBA_D_STATE: 16
+    LB_LOSS_WEIGHT: 0.01
+  ANTI_OVERFIT:
+    BAND_GROUP_DROP: 0.1
+    PREV_TOKEN_DROP: 0.2
+    PREV_MAP_DROP: 0.2
+    DIFF_LOSS_WEIGHT: 0.3
+    USE_EMA: True
+    EMA_DECAY: 0.999
+TRAIN:
+  BACKBONE_MULTIPLIER: 0.1
+  DROP_PATH_RATE: 0.1
+  CE_START_EPOCH: 1  # candidate elimination start epoch 1/15
+  CE_WARM_EPOCH: 4  # candidate elimination warm up epoch 4/15
+  BATCH_SIZE: 8
+  EPOCH: 20
+  GIOU_WEIGHT: 2.0
+  L1_WEIGHT: 5.0
+  GRAD_CLIP_NORM: 0.1
+  LR: 0.00004
+  LR_DROP_EPOCH: 16  # 4/5
+  NUM_WORKER: 8
+  OPTIMIZER: ADAMW
+  PRINT_INTERVAL: 50
+  SCHEDULER:
+    TYPE: step
+    DECAY_RATE: 0.1
+  VAL_EPOCH_INTERVAL: 5
+  WEIGHT_DECAY: 0.0001
+  AMP: True
+  PROMPT:
+    TYPE: vipt_deep
+    DATATYPE: hsi 
+  FIX_BN: true
+  SAVE_EPOCH_INTERVAL: 1
+  SAVE_LAST_N_EPOCH: 1
+  CLIP_SUPERVISION: t3_temporal
+TEST:
+  EPOCH: 20
+  USE_EMA: True
+  SEARCH_FACTOR: 4.0
+  SEARCH_SIZE: 256
+  TEMPLATE_FACTOR: 2.0
+  TEMPLATE_SIZE: 128
